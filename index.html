@@ -649,12 +649,9 @@ $('gridB').innerHTML=BANYUASIN_URUT.map(([i])=>`<article class="cam"><div class=
     const cols=n===4?2:3,rows=Math.ceil(n/cols),S=window.screen;
     const W=Math.floor((S.availWidth||1280)/cols),H=Math.floor((S.availHeight||720)/rows),L=S.availLeft||0,T=S.availTop||0;
     const daftar=BANYUASIN_URUT.slice(grup*n,grup*n+n);let gagal=0;
-    win.forEach(w=>{try{w&&w.close()}catch(e){}});win.length=0;
     daftar.forEach(([i],k)=>{const x=L+(k%cols)*W,y=T+Math.floor(k/cols)*H;
-      const w=window.open('about:blank','bya'+(k+1)+'_'+Date.now(),`popup=yes,width=${W},height=${H},left=${x},top=${y}`);
-      if(!w){gagal++;return}win[k]=w;
-      try{w.resizeTo(W,H);w.moveTo(x,y)}catch(e){}
-      w.location.href=bUrl(i)});
+      const w=window.open(bUrl(i),'bya'+(k+1),`popup=yes,width=${W-16},height=${H-100},left=${x},top=${y}`);
+      if(!w){gagal++;return}win[k]=w;try{w.moveTo(x,y)}catch(e){}});
     $('mwTutup').hidden=false;
     $('mwKet').textContent=gagal?`${gagal} jendela diblokir browser. Klik ikon pop-up diblokir di ujung kanan kolom alamat, pilih "Selalu izinkan", lalu tekan lagi.`
       :`Membuka kamera ${grup*n+1}–${grup*n+daftar.length} dari ${total}.`+(jml()>1?' Tekan lagi untuk grup berikutnya.':'');
