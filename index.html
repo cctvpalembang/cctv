@@ -157,6 +157,7 @@ section.rg+section.rg{margin-top:18px!important}
 body.locked>*:not(#gate){visibility:hidden}
 .wil{display:flex;gap:6px;flex-wrap:wrap}
 .reg{margin:0 0 8px;font-size:17px!important;font:700 22px "Space Grotesk",sans-serif}
+.bbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 10px}.bbar button{font:600 15px Inter,sans-serif;padding:8px 14px;border-radius:8px;border:1px solid #f2c200;background:#2a2400;color:#ffe680;cursor:pointer}.bbar button:focus-visible,.bbar button:hover{outline:2px solid var(--hot)}.bbar small{font:400 14px Inter,sans-serif;color:var(--mute)}
 .reg small{font:400 14px Inter,sans-serif;color:var(--mute);margin-left:8px}
 section.rg[hidden]{display:none}
 section.rg+section.rg{margin-top:32px}
@@ -238,7 +239,7 @@ footer a{color:inherit}
 </div>
 <main>
 <section class="rg" id="rPlg"><h2 class="reg">Kota Palembang</h2><div class="grid" id="grid"></div></section>
-<section class="rg" id="rBya"><h2 class="reg">Kabupaten Banyuasin <small id="bKet">dibuka di situs resmi (tab baru)</small> <button id="bMulti" title="Percobaan: tampilkan semua kamera Banyuasin langsung dalam bingkai">🧪 Multi-view (coba)</button> <button id="bReload" hidden>🔄 Muat ulang semua</button></h2><div class="grid" id="gridB"></div></section>
+<section class="rg" id="rBya"><h2 class="reg">Kabupaten Banyuasin</h2><div class="bbar"><button id="bMulti" title="Percobaan: tampilkan semua kamera Banyuasin langsung dalam bingkai">🧪 Multi-view (coba)</button><button id="bReload" hidden>🔄 Muat ulang semua</button><small id="bKet">Kamera Banyuasin dibuka di situs resmi (tab baru)</small></div><div class="grid" id="gridB"></div></section>
 </main>
 <footer>Halaman tidak resmi, bukan situs Pemerintah Kota Palembang maupun Kabupaten Banyuasin. Video Palembang diputar langsung dari stream.palembang.go.id; kamera Banyuasin dibuka di cctv.banyuasinkab.go.id karena situs itu tidak mengizinkan diputar dari situs lain; ketersediaan tergantung server sumber. Hanya kamera yang terlihat di layar yang diputar, agar hemat kuota.</footer>
 
@@ -650,7 +651,7 @@ $('gridB').innerHTML=BANYUASIN_URUT.map(([i])=>`<article class="cam"><div class=
       scr.querySelector('iframe')?.remove();scr.querySelector('a.lk').hidden=multi;
       if(multi){const f=document.createElement('iframe');f.className='bf';f.loading='lazy';f.src=bUrl(i);f.allow='autoplay; fullscreen';f.title='Banyuasin cam '+i;scr.prepend(f)}});
     $('bMulti').textContent=multi?'✖ Kembali ke tombol link':'🧪 Multi-view (coba)';$('bReload').hidden=!multi;
-    $('bKet').textContent=multi?'tampil langsung (percobaan) — selesaikan cek Cloudflare di satu kotak, lalu Muat ulang semua':'dibuka di situs resmi (tab baru)'};
+    $('bKet').textContent=multi?'tampil langsung (percobaan) — selesaikan cek Cloudflare di satu kotak, lalu Muat ulang semua':'Kamera Banyuasin dibuka di situs resmi (tab baru)'};
   $('bMulti').onclick=()=>{multi=!multi;try{localStorage.setItem('cctvBMulti',multi?'1':'0')}catch(e){}pasang()};
   $('bReload').onclick=()=>document.querySelectorAll('#gridB iframe.bf').forEach(f=>{f.src=f.src});
   if(multi)pasang();
