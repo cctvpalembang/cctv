@@ -690,11 +690,10 @@ const KOTA_CUACA=[["Palembang",-2.976,104.775],["Lubuklinggau",-3.296,102.861],[
   let data=[],udara={},k=0;const el=$('tkWx');
   // Urutan bergantian: cuaca kota, lalu udara kota itu (bila ada), lalu kota berikutnya
   // + jadwal sholat berikutnya (Palembang) tiap 4 item, + titik api Sumsel sekali per putaran
-  let sholat=null,api=null;
+  let sholat=null,api=null,hujan=null;
+  // Urutan: cuaca (+AQI kota itu), curah hujan, waktu sholat, Tahun Baru, Ramadhan, Idul Fitri, titik api
   const urutan=()=>{const o=[];for(const d of data){o.push(d);if(udara[d.nama])o.push(udara[d.nama])}
-    if(api)o.splice(Math.min(2,o.length),0,{jenis:'api'});
-    hitung().forEach((h,n)=>o.splice(Math.min(4+n*4,o.length),0,h));
-    if(sholat)for(let i=o.length;i>=0;i-=4)o.splice(i,0,{jenis:'sholat'});return o};
+    if(hujan)o.push({jenis:'hujan'});if(sholat)o.push({jenis:'sholat'});o.push(...hitung());if(api)o.push({jenis:'api'});return o};
   // Hitung mundur: Tahun Baru, 1 Ramadhan, Idul Fitri (tanggal pemerintah bila sudah ada, selain itu kalender Umm al-Qura)
   const RESMI={1448:{r:'2027-02-08',f:'2027-03-10'}}; // f: SKB 3 Menteri 2027 (Idul Fitri 10-11 Mar); r: perkiraan, menunggu sidang isbat
   const hijri=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric',timeZone:'UTC'});
@@ -715,7 +714,10 @@ const KOTA_CUACA=[["Palembang",-2.976,104.775],["Lubuklinggau",-3.296,102.861],[
     const [h,mm]=sholat.Fajr.split(':').map(Number);return {nm:'Subuh',jam:h,mnt:mm,sisa:h*60+mm+1440-m}};
   const durasi=x=>x>=60?Math.floor(x/60)+' jam '+(x%60)+' menit':x+' menit';
   const show=()=>{const o=urutan();if(!o.length)return;const d=o[k++%o.length];el.style.opacity=0;
-    setTimeout(()=>{if(d.jenis==='hitung'){el.innerHTML=`${d.ikon} ${esc(d.teks)}`;el.title=d.teks+' (tanggal hijriah bisa bergeser sesuai sidang isbat)'}
+    setTimeout(()=>{if(d.jenis==='hujan'){const ik=/sangat|lebat/i.test(hujan.intensitas)?'⛈️':hujan.mm>0?'🌧️':'🌤️';
+        el.innerHTML=`${ik} Curah hujan ${esc(hujan.pos)} jam ${esc(hujan.jam)} WIB – ${String(hujan.mm).replace('.',',')} mm, ${esc(hujan.intensitas)}`;
+        el.title='Pos ARR Ilir Timur 1 · SITAJIR PUPR Kota Palembang (akumulasi 1 jam)'}
+      else if(d.jenis==='hitung'){el.innerHTML=`${d.ikon} ${esc(d.teks)}`;el.title=d.teks+' (tanggal hijriah bisa bergeser sesuai sidang isbat)'}
       else if(d.jenis==='sholat'){const b=berikut(),p=n=>String(n).padStart(2,'0');
         el.innerHTML=`🕌 ${b.nm} ${p(b.jam)}.${p(b.mnt)} (${durasi(b.sisa)} lagi)`;el.title='Jadwal sholat Palembang (Kemenag, via Aladhan)'}
       else if(d.jenis==='api'){const t=api.teratas&&api.teratas[0];
@@ -726,6 +728,10 @@ const KOTA_CUACA=[["Palembang",-2.976,104.775],["Lubuklinggau",-3.296,102.861],[
         el.title='Kualitas udara '+d.nama+' · US AQI '+d.aqi+' · PM2.5 '+(d.pm!=null?d.pm.toFixed(1):'–')+' µg/m³ (Open-Meteo, perkiraan model)'}
       else{const [txt,ic]=KODE[d.code]||['–','🌡️'];const icon=(d.code<=1&&!d.day)?'🌙':ic;
         el.innerHTML=`${icon} ${esc(d.nama)} ${Math.round(d.t)}°C <small>${txt}</small>`;el.title='Cuaca '+d.nama+' (Open-Meteo)'}
+      el.innerHTML='<span class="wxi">'+el.innerHTML+'</span>';const sp=el.firstChild; // kecilkan huruf bila teks kepanjangan (lebar slot tetap)
+      sp.style.display='inline-block';
+      for(let f=parseFloat(getComputedStyle(el).fontSize);el.scrollWidth>el.clientWidth+1&&f>10.5;f-=.5)sp.style.fontSize=f+'px';
+      const lebih=el.scrollWidth-el.clientWidth;if(lebih>1&&sp.animate)sp.animate([{transform:'translateX(0)'},{transform:`translateX(-${lebih+4}px)`}],{duration:Math.max(1500,lebih*25),delay:900,fill:'forwards',easing:'ease-in-out'}); // teks panjang digeser pelan
       el.style.opacity=1},300)};
   const load=async()=>{try{
     const u='https://api.open-meteo.com/v1/forecast?latitude='+KOTA_CUACA.map(c=>c[1]).join(',')+'&longitude='+KOTA_CUACA.map(c=>c[2]).join(',')+'&current=temperature_2m,weather_code,is_day&timezone=Asia%2FJakarta';
@@ -741,6 +747,9 @@ const KOTA_CUACA=[["Palembang",-2.976,104.775],["Lubuklinggau",-3.296,102.861],[
   const loadSholat=async()=>{try{const t=new Date(Date.now()+7*3600000),tg=t.getUTCDate()+'-'+(t.getUTCMonth()+1)+'-'+t.getUTCFullYear();
     const j=await (await fetch('https://api.aladhan.com/v1/timings/'+tg+'?latitude=-2.976&longitude=104.775&method=20&timezonestring=Asia/Jakarta')).json();
     if(j&&j.data&&j.data.timings)sholat=j.data.timings}catch(e){}};
+  const loadHujan=async()=>{for(const u of ['https://raw.githubusercontent.com/cctvpalembang/cctv/main/hujan.json','hujan.json'])try{
+    const j=await (await fetch(u,{cache:'no-store'})).json();if(j&&j.pos&&j.pos[0]){hujan=j.pos[0];return}}catch(e){}};
+  loadHujan();setInterval(loadHujan,10*60000);
   const loadApi=async()=>{for(const u of ['https://raw.githubusercontent.com/cctvpalembang/cctv/main/hotspot.json','hotspot.json'])try{
     const j=await (await fetch(u,{cache:'no-store'})).json();if(j&&j.jumlah!=null){api=j;return}}catch(e){}};
   load();loadUdara();loadSholat();loadApi();setInterval(load,20*60000);setInterval(loadUdara,30*60000);setInterval(loadSholat,60*60000);setInterval(loadApi,30*60000);setInterval(show,5000);
