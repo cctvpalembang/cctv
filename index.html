@@ -160,7 +160,9 @@ body.locked>*:not(#gate){visibility:hidden}
 .reg small{font:400 14px Inter,sans-serif;color:var(--mute);margin-left:8px}
 section.rg[hidden]{display:none}
 section.rg+section.rg{margin-top:32px}
+.scr iframe.bf{position:absolute;inset:0;width:100%;height:100%;border:0;background:#021118}
 a.lk{position:absolute;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;text-align:center;padding:12px;color:#e6f4f9;text-decoration:none;font:600 15px Inter,sans-serif;background:repeating-linear-gradient(135deg,#021118 0 14px,#062330 14px 28px)}
+a.lk[hidden]{display:none}
 a.lk span{border:1px solid #174556;border-radius:10px;padding:10px 14px;background:#0b3040}
 a.lk:hover span,a.lk:focus-visible span{border-color:var(--hot)}
 footer{padding:0 max(4vw,16px) 32px;color:var(--mute);font-size:13px}
@@ -235,7 +237,7 @@ footer a{color:inherit}
 </div>
 <main>
 <section class="rg" id="rPlg"><h2 class="reg">Kota Palembang</h2><div class="grid" id="grid"></div></section>
-<section class="rg" id="rBya"><h2 class="reg">Kabupaten Banyuasin <small>dibuka di situs resmi (tab baru)</small></h2><div class="grid" id="gridB"></div></section>
+<section class="rg" id="rBya"><h2 class="reg">Kabupaten Banyuasin <small id="bKet">dibuka di situs resmi (tab baru)</small> <button id="bMulti" title="Percobaan: tampilkan semua kamera Banyuasin langsung dalam bingkai">🧪 Multi-view (coba)</button> <button id="bReload" hidden>🔄 Muat ulang semua</button></h2><div class="grid" id="gridB"></div></section>
 </main>
 <footer>Halaman tidak resmi, bukan situs Pemerintah Kota Palembang maupun Kabupaten Banyuasin. Video Palembang diputar langsung dari stream.palembang.go.id; kamera Banyuasin dibuka di cctv.banyuasinkab.go.id karena situs itu tidak mengizinkan diputar dari situs lain; ketersediaan tergantung server sumber. Hanya kamera yang terlihat di layar yang diputar, agar hemat kuota.</footer>
 
@@ -639,6 +641,19 @@ const BANYUASIN=Object.fromEntries(BANYUASIN_URUT);
 const bUrl=i=>`https://cctv.banyuasinkab.go.id/stream/${i}`;
 $('gridB').innerHTML=BANYUASIN_URUT.map(([i])=>`<article class="cam"><div class="scr"><a class="lk" href="${bUrl(i)}" target="_blank" rel="noopener"><span>▶ Buka kamera ${i} ↗</span></a></div>
 <div class="meta"><span class="nm"><small>Banyuasin · Cam ${i}</small> <span class="loc${BANYUASIN[i]?'':' ph'}">${esc(BANYUASIN[i]||'Lokasi belum diberi nama')}</span></span></div></article>`).join('');
+// Multi-view Banyuasin (percobaan): tiap kotak memuat halaman resmi dalam bingkai (iframe).
+// Pemeriksaan keamanan Cloudflare tetap diselesaikan pengguna sendiri di salah satu bingkai; setelah itu "Muat ulang semua".
+{
+  let multi=false;try{multi=localStorage.getItem('cctvBMulti')==='1'}catch(e){}
+  const pasang=()=>{document.querySelectorAll('#gridB .scr').forEach((scr,k)=>{const i=BANYUASIN_URUT[k][0];
+      scr.querySelector('iframe')?.remove();scr.querySelector('a.lk').hidden=multi;
+      if(multi){const f=document.createElement('iframe');f.className='bf';f.loading='lazy';f.src=bUrl(i);f.allow='autoplay; fullscreen';f.title='Banyuasin cam '+i;scr.prepend(f)}});
+    $('bMulti').textContent=multi?'✖ Kembali ke tombol link':'🧪 Multi-view (coba)';$('bReload').hidden=!multi;
+    $('bKet').textContent=multi?'tampil langsung (percobaan) — selesaikan cek Cloudflare di satu kotak, lalu Muat ulang semua':'dibuka di situs resmi (tab baru)'};
+  $('bMulti').onclick=()=>{multi=!multi;try{localStorage.setItem('cctvBMulti',multi?'1':'0')}catch(e){}pasang()};
+  $('bReload').onclick=()=>document.querySelectorAll('#gridB iframe.bf').forEach(f=>{f.src=f.src});
+  if(multi)pasang();
+}
 let wil='all';try{wil=localStorage.getItem('cctvWil')||'all'}catch(e){}
 function setW(w){wil=w;try{localStorage.setItem('cctvWil',w)}catch(e){}
   $('hReg').textContent=w==='plg'?'Kota Palembang':w==='bya'?'Kabupaten Banyuasin':'Kota Palembang & Kabupaten Banyuasin';
