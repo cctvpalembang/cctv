@@ -649,8 +649,10 @@ $('gridB').innerHTML=BANYUASIN_URUT.map(([i])=>`<article class="cam"><div class=
     const cols=n===4?2:3,rows=Math.ceil(n/cols),S=window.screen;
     const W=Math.floor((S.availWidth||1280)/cols),H=Math.floor((S.availHeight||720)/rows),L=S.availLeft||0,T=S.availTop||0;
     const daftar=BANYUASIN_URUT.slice(grup*n,grup*n+n);let gagal=0;
-    daftar.forEach(([i],k)=>{const x=L+(k%cols)*W,y=T+Math.floor(k/cols)*H;
-      const w=window.open(bUrl(i),'bya'+(k+1),`popup=yes,width=${W-16},height=${H-100},left=${x},top=${y}`);
+    // video Banyuasin ±1,22:1 — lebar jendela disesuaikan supaya tidak banyak ruang hitam, grid diletakkan di tengah layar
+    const ih=H-100,iw=Math.min(W-16,Math.round(ih*1.22)),ow=iw+16,off=Math.max(0,Math.floor(((S.availWidth||1280)-cols*ow)/2));
+    daftar.forEach(([i],k)=>{const x=L+off+(k%cols)*ow,y=T+Math.floor(k/cols)*H;
+      const w=window.open(bUrl(i),'bya'+(k+1),`popup=yes,width=${iw},height=${ih},left=${x},top=${y}`);
       if(!w){gagal++;return}win[k]=w;try{w.moveTo(x,y)}catch(e){}});
     
     $('mwKet').textContent=gagal?`${gagal} jendela diblokir browser. Klik ikon pop-up diblokir di ujung kanan kolom alamat, pilih "Selalu izinkan", lalu tekan lagi.`
