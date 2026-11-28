@@ -654,7 +654,7 @@ $('gridB').innerHTML=BANYUASIN_URUT.map(([i])=>`<article class="cam"><div class=
       if(!w){gagal++;return}win[k]=w;try{w.moveTo(x,y)}catch(e){}});
     $('mwTutup').hidden=false;
     $('mwKet').textContent=gagal?`${gagal} jendela diblokir browser. Klik ikon pop-up diblokir di ujung kanan kolom alamat, pilih "Selalu izinkan", lalu tekan lagi.`
-      :`Membuka kamera ${grup*n+1}–${grup*n+daftar.length} dari ${total}.`+(jml()>1?' Tekan lagi untuk grup berikutnya.':'');
+      :`Urutan (kiri→kanan, atas→bawah): `+daftar.map(([i,nm],k)=>`${grup*n+k+1}. ${nm} (cam ${i})`).join(' · ')+'.'+(jml()>1?' Tekan lagi untuk grup berikutnya.':'');
     grup=(grup+1)%jml();label()};
   $('mwTutup').onclick=()=>{win.forEach(w=>{try{w&&w.close()}catch(e){}});win.length=0;grup=0;$('mwTutup').hidden=true;label()};
   label();
