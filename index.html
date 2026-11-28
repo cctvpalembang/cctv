@@ -422,7 +422,7 @@ function openCam(i){
       if(mode!=='all'&&c.status!==mode)continue;
       const st=c.status==='on'?'● online':c.status==='off'?'● offline':'… cek';
       rows.push(`<tr tabindex="0" data-i="${c.i}"><td>${c.i}</td><td>${esc(nama(c.i)||'Lokasi belum diberi nama')}</td><td class="st ${c.status}">${st}</td></tr>`)}
-    if(mode==='all')try{for(const i of Object.keys(BANYUASIN))rows.push(`<tr tabindex="0" data-b="${i}"><td>B${i}</td><td>Banyuasin · ${esc(BANYUASIN[i]||'Cam '+i)}</td><td class="st lk">↗ situs resmi</td></tr>`)}catch(e){}
+    if(mode==='all')try{for(const [i] of BANYUASIN_URUT)rows.push(`<tr tabindex="0" data-b="${i}"><td>B${i}</td><td>Banyuasin · ${esc(BANYUASIN[i]||'Cam '+i)}</td><td class="st lk">↗ situs resmi</td></tr>`)}catch(e){}
     $('lsT').innerHTML=rows.join('');$('lsSum').textContent=`· ${on} online · ${off} offline`;$('lsF').textContent='Tampil: '+MODE[mode]};
   const buka=tr=>{if(!tr)return;if(tr.dataset.b){try{window.open(bUrl(tr.dataset.b),'_blank','noopener')}catch(e){}return}
     const i=+tr.dataset.i;if(cams[i-1].status==='off')return;ls.close();openCam(i)};
@@ -632,10 +632,12 @@ $('maxBtn').textContent='Diputar: '+$('max').value;
 $('maxBtn').onclick=()=>{const p=['1','4','6','9','12','20'],s=$('max');s.value=p[(p.indexOf(s.value)+1)%p.length];s.onchange()};
 $('re').onclick=probeAll;
 document.addEventListener('visibilitychange',()=>{paused=document.hidden||dlg.open||tOn;schedule()});
-// ===== CCTV BANYUASIN: nomor kamera dan nama lokasinya (nomor: "nama") =====
-const BANYUASIN={1:"",2:"",4:"",5:"",6:"",7:"",8:"",9:"",10:"",11:"",12:"",13:"",14:""};
+// ===== CCTV BANYUASIN: [nomor kamera, nama lokasi] — urutan tampil sesuai daftar ini =====
+const BANYUASIN_URUT=[[1,"KM 13 #1"],[2,"KM 13 #2"],[6,"Simpang Y KM 15 #1"],[11,"Simpang Y KM 15 #2"],[3,"Air Batu #1"],[10,"Air Batu #2"],
+  [9,"Sembawa"],[5,"Pasar Pangkalan Balai #1"],[12,"Pasar Pangkalan Balai #2"],[4,"Betung #1"],[13,"Betung #2"],[7,"Sungai Pinang"],[8,"Gasing"],[14,"Talang Kramat"]];
+const BANYUASIN=Object.fromEntries(BANYUASIN_URUT);
 const bUrl=i=>`https://cctv.banyuasinkab.go.id/stream/${i}`;
-$('gridB').innerHTML=Object.keys(BANYUASIN).map(i=>`<article class="cam"><div class="scr"><a class="lk" href="${bUrl(i)}" target="_blank" rel="noopener"><span>▶ Buka kamera ${i} ↗</span></a></div>
+$('gridB').innerHTML=BANYUASIN_URUT.map(([i])=>`<article class="cam"><div class="scr"><a class="lk" href="${bUrl(i)}" target="_blank" rel="noopener"><span>▶ Buka kamera ${i} ↗</span></a></div>
 <div class="meta"><span class="nm"><small>Banyuasin · Cam ${i}</small> <span class="loc${BANYUASIN[i]?'':' ph'}">${esc(BANYUASIN[i]||'Lokasi belum diberi nama')}</span></span></div></article>`).join('');
 let wil='all';try{wil=localStorage.getItem('cctvWil')||'all'}catch(e){}
 function setW(w){wil=w;try{localStorage.setItem('cctvWil',w)}catch(e){}
