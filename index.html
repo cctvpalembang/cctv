@@ -236,7 +236,7 @@ footer a{color:inherit}
 </div>
 <main>
 <section class="rg" id="rPlg"><h2 class="reg">Kota Palembang</h2><div class="grid" id="grid"></div></section>
-<section class="rg" id="rBya"><h2 class="reg">Kabupaten Banyuasin <small>dibuka di situs resmi (tab baru)</small></h2><div class="bbar"><button id="mwBuka" title="Buka kamera Banyuasin sebagai jendela-jendela terpisah yang tersusun rapi di layar">🪟 Multi-window</button><button id="mwN" title="Jumlah jendela per layar">Per layar: 6</button><button id="mwTutup" hidden>✖ Tutup semua jendela</button><small id="mwKet">Lewati cek Cloudflare sekali di jendela pertama, lalu tekan Multi-window lagi. Khusus laptop/PC.</small></div><div class="grid" id="gridB"></div></section>
+<section class="rg" id="rBya"><h2 class="reg">Kabupaten Banyuasin <small>dibuka di situs resmi (tab baru)</small></h2><div class="bbar"><button id="mwBuka" title="Buka kamera Banyuasin sebagai jendela-jendela terpisah yang tersusun rapi di layar">🪟 Multi-window</button><button id="mwN" title="Jumlah jendela per layar">Per layar: 6</button><button id="mwTutup">✖ Tutup semua jendela</button><small id="mwKet">Lewati cek Cloudflare sekali di jendela pertama, lalu tekan Multi-window lagi. Khusus laptop/PC.</small><small id="mwUrut" style="flex-basis:100%"></small></div><div class="grid" id="gridB"></div></section>
 </main>
 <footer>Halaman tidak resmi, bukan situs Pemerintah Kota Palembang maupun Kabupaten Banyuasin. Video Palembang diputar langsung dari stream.palembang.go.id; kamera Banyuasin dibuka di cctv.banyuasinkab.go.id karena situs itu tidak mengizinkan diputar dari situs lain; ketersediaan tergantung server sumber. Hanya kamera yang terlihat di layar yang diputar, agar hemat kuota.</footer>
 
@@ -643,7 +643,7 @@ $('gridB').innerHTML=BANYUASIN_URUT.map(([i])=>`<article class="cam"><div class=
 {
   const PIL=[4,6,9];let n=6,grup=0;const win=[];try{n=+localStorage.getItem('cctvMwN2')||6}catch(e){}if(!PIL.includes(n))n=6;
   const total=BANYUASIN_URUT.length,jml=()=>Math.ceil(total/n);
-  const label=()=>{$('mwN').textContent='Per layar: '+n;$('mwBuka').textContent=jml()>1?`🪟 Multi-window (grup ${grup+1}/${jml()})`:'🪟 Multi-window'};
+  const label=()=>{$('mwN').textContent='Per layar: '+n;$('mwUrut').textContent=`Grup ${grup+1} (kiri→kanan, atas→bawah): `+BANYUASIN_URUT.slice(grup*n,grup*n+n).map(([i,nm],k)=>`${grup*n+k+1}. ${nm}`).join(' · ');$('mwBuka').textContent=jml()>1?`🪟 Multi-window (grup ${grup+1}/${jml()})`:'🪟 Multi-window'};
   $('mwN').onclick=()=>{n=PIL[(PIL.indexOf(n)+1)%PIL.length];grup=0;try{localStorage.setItem('cctvMwN2',n)}catch(e){}label()};
   $('mwBuka').onclick=()=>{
     const cols=n===4?2:3,rows=Math.ceil(n/cols),S=window.screen;
@@ -652,11 +652,11 @@ $('gridB').innerHTML=BANYUASIN_URUT.map(([i])=>`<article class="cam"><div class=
     daftar.forEach(([i],k)=>{const x=L+(k%cols)*W,y=T+Math.floor(k/cols)*H;
       const w=window.open(bUrl(i),'bya'+(k+1),`popup=yes,width=${W-16},height=${H-100},left=${x},top=${y}`);
       if(!w){gagal++;return}win[k]=w;try{w.moveTo(x,y)}catch(e){}});
-    $('mwTutup').hidden=false;
+    
     $('mwKet').textContent=gagal?`${gagal} jendela diblokir browser. Klik ikon pop-up diblokir di ujung kanan kolom alamat, pilih "Selalu izinkan", lalu tekan lagi.`
-      :`Urutan (kiri→kanan, atas→bawah): `+daftar.map(([i,nm],k)=>`${grup*n+k+1}. ${nm} (cam ${i})`).join(' · ')+'.'+(jml()>1?' Tekan lagi untuk grup berikutnya.':'');
+      :`Terbuka: kamera ${grup*n+1}–${grup*n+daftar.length} dari ${total}.`+(jml()>1?' Tekan lagi untuk grup berikutnya.':'');
     grup=(grup+1)%jml();label()};
-  $('mwTutup').onclick=()=>{win.forEach(w=>{try{w&&w.close()}catch(e){}});win.length=0;grup=0;$('mwTutup').hidden=true;label()};
+  $('mwTutup').onclick=()=>{win.forEach(w=>{try{w&&w.close()}catch(e){}});win.length=0;grup=0;label()};
   label();
 }
 let wil='all';try{wil=localStorage.getItem('cctvWil')||'all'}catch(e){}
