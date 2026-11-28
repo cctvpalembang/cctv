@@ -229,6 +229,7 @@ footer a{color:inherit}
   <button id="lite" aria-pressed="false" title="Untuk TV / perangkat lemah: 1 video sekaligus, pratinjau tur tanpa video">Mode ringan (TV)</button>
   <button id="azOn" aria-pressed="true" title="Saat waktu sholat, satu kotak kamera memutar video azan">🕌 Azan otomatis</button>
   <button id="azUji" title="Coba putar video azan sekarang">▶ Uji azan</button>
+  <button id="bMultiM" title="Buka bagian Kabupaten Banyuasin dalam mode multi-view (percobaan)">🧪 Multi-view Banyuasin</button>
   <button id="re">Cek ulang status</button>
   <button id="logout">Keluar akun</button>
   <button id="cp" title="Salin semua nama lokasi sebagai kode LOKASI">Salin daftar nama</button>
@@ -653,6 +654,7 @@ $('gridB').innerHTML=BANYUASIN_URUT.map(([i])=>`<article class="cam"><div class=
   $('bMulti').onclick=()=>{multi=!multi;try{localStorage.setItem('cctvBMulti',multi?'1':'0')}catch(e){}pasang()};
   $('bReload').onclick=()=>document.querySelectorAll('#gridB iframe.bf').forEach(f=>{f.src=f.src});
   if(multi)pasang();
+  $('bMultiM').onclick=()=>{if(!multi)$('bMulti').click();if(typeof setW==='function'&&wil==='plg')setW('all');document.querySelector('details.more')?.removeAttribute('open');$('rBya').scrollIntoView({behavior:'smooth',block:'start'})};
 }
 let wil='all';try{wil=localStorage.getItem('cctvWil')||'all'}catch(e){}
 function setW(w){wil=w;try{localStorage.setItem('cctvWil',w)}catch(e){}
