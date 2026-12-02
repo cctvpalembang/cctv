@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T19:05:45Z",
+ "updated": "2026-12-02T21:05:46Z",
  "sumber": "Google",
  "ruas": [
   {
@@ -11,30 +11,30 @@
      "jarak_km": 55.6,
      "waktu_menit": 165,
      "kecepatan": 20,
-     "tunda_menit": 57,
-     "macet_parah_km": 6.3,
+     "tunda_menit": 56,
+     "macet_parah_km": 9.5,
      "macet_km": 0.0,
-     "padat_km": 6.2,
+     "padat_km": 4.9,
      "persen": {
-      "hijau": 78,
-      "oranye": 11,
-      "merah": 11
+      "hijau": 74,
+      "oranye": 9,
+      "merah": 17
      },
-     "kategori": "Padat"
+     "kategori": "Macet"
     },
     {
      "arah": "Betung → Palembang",
      "jarak_km": 55.6,
-     "waktu_menit": 159,
-     "kecepatan": 21,
-     "tunda_menit": 52,
-     "macet_parah_km": 9.0,
+     "waktu_menit": 171,
+     "kecepatan": 20,
+     "tunda_menit": 64,
+     "macet_parah_km": 10.5,
      "macet_km": 0.0,
-     "padat_km": 10.3,
+     "padat_km": 6.4,
      "persen": {
-      "hijau": 65,
-      "oranye": 18,
-      "merah": 16
+      "hijau": 70,
+      "oranye": 12,
+      "merah": 19
      },
      "kategori": "Macet"
     }
@@ -47,15 +47,15 @@
     {
      "arah": "Betung → Sei Lilin → Peninggalan",
      "jarak_km": 77.6,
-     "waktu_menit": 131,
+     "waktu_menit": 128,
      "kecepatan": 36,
-     "tunda_menit": 5,
+     "tunda_menit": 3,
      "macet_parah_km": 0.0,
      "macet_km": 0.0,
-     "padat_km": 1.1,
+     "padat_km": 0.0,
      "persen": {
-      "hijau": 99,
-      "oranye": 1,
+      "hijau": 100,
+      "oranye": 0,
       "merah": 0
      },
      "kategori": "Lancar"
@@ -63,12 +63,12 @@
     {
      "arah": "Peninggalan → Sei Lilin → Betung",
      "jarak_km": 77.6,
-     "waktu_menit": 115,
-     "kecepatan": 41,
+     "waktu_menit": 116,
+     "kecepatan": 40,
      "tunda_menit": 0,
      "macet_parah_km": 0.0,
      "macet_km": 0.0,
-     "padat_km": 0.4,
+     "padat_km": 0.0,
      "persen": {
       "hijau": 100,
       "oranye": 0,
@@ -85,12 +85,12 @@
     {
      "arah": "Peninggalan → Batas Prov. Jambi",
      "jarak_km": 89.0,
-     "waktu_menit": 137,
-     "kecepatan": 39,
+     "waktu_menit": 140,
+     "kecepatan": 38,
      "tunda_menit": 0,
      "macet_parah_km": 0.0,
      "macet_km": 0.0,
-     "padat_km": 0.2,
+     "padat_km": 0.0,
      "persen": {
       "hijau": 100,
       "oranye": 0,
@@ -106,10 +106,10 @@
      "tunda_menit": 0,
      "macet_parah_km": 0.0,
      "macet_km": 0.0,
-     "padat_km": 0.6,
+     "padat_km": 0.0,
      "persen": {
-      "hijau": 99,
-      "oranye": 1,
+      "hijau": 100,
+      "oranye": 0,
       "merah": 0
      },
      "kategori": "Lancar"
@@ -120,6 +120,6 @@
  "titik": [],
  "kuota_google": {
   "bulan": "2026-12",
-  "pakai": 180
+  "pakai": 186
  }
 }
