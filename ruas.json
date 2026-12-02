@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T12:05:43Z",
+ "updated": "2026-12-02T13:05:46Z",
  "sumber": "Google",
  "ruas": [
   {
@@ -9,32 +9,32 @@
     {
      "arah": "Palembang → Betung",
      "jarak_km": 55.6,
-     "waktu_menit": 185,
+     "waktu_menit": 182,
      "kecepatan": 18,
-     "tunda_menit": 77,
-     "macet_parah_km": 14.9,
+     "tunda_menit": 73,
+     "macet_parah_km": 11.2,
      "macet_km": 0.0,
-     "padat_km": 7.7,
+     "padat_km": 11.2,
      "persen": {
-      "hijau": 59,
-      "oranye": 14,
-      "merah": 27
+      "hijau": 60,
+      "oranye": 20,
+      "merah": 20
      },
      "kategori": "Macet"
     },
     {
      "arah": "Betung → Palembang",
      "jarak_km": 55.6,
-     "waktu_menit": 167,
-     "kecepatan": 20,
-     "tunda_menit": 61,
-     "macet_parah_km": 9.4,
+     "waktu_menit": 173,
+     "kecepatan": 19,
+     "tunda_menit": 66,
+     "macet_parah_km": 11.6,
      "macet_km": 0.0,
-     "padat_km": 5.2,
+     "padat_km": 4.9,
      "persen": {
-      "hijau": 74,
+      "hijau": 70,
       "oranye": 9,
-      "merah": 17
+      "merah": 21
      },
      "kategori": "Macet"
     }
@@ -47,15 +47,15 @@
     {
      "arah": "Betung → Sei Lilin → Peninggalan",
      "jarak_km": 77.6,
-     "waktu_menit": 141,
+     "waktu_menit": 139,
      "kecepatan": 33,
-     "tunda_menit": 16,
-     "macet_parah_km": 0.0,
+     "tunda_menit": 14,
+     "macet_parah_km": 0.3,
      "macet_km": 0.0,
-     "padat_km": 1.4,
+     "padat_km": 3.3,
      "persen": {
-      "hijau": 98,
-      "oranye": 2,
+      "hijau": 95,
+      "oranye": 4,
       "merah": 0
      },
      "kategori": "Lancar"
@@ -63,15 +63,15 @@
     {
      "arah": "Peninggalan → Sei Lilin → Betung",
      "jarak_km": 77.6,
-     "waktu_menit": 137,
+     "waktu_menit": 138,
      "kecepatan": 34,
-     "tunda_menit": 17,
+     "tunda_menit": 18,
      "macet_parah_km": 0.0,
      "macet_km": 0.0,
-     "padat_km": 1.8,
+     "padat_km": 2.6,
      "persen": {
-      "hijau": 98,
-      "oranye": 2,
+      "hijau": 97,
+      "oranye": 3,
       "merah": 0
      },
      "kategori": "Lancar"
@@ -85,34 +85,34 @@
     {
      "arah": "Peninggalan → Batas Prov. Jambi",
      "jarak_km": 89.0,
-     "waktu_menit": 162,
-     "kecepatan": 33,
-     "tunda_menit": 20,
-     "macet_parah_km": 2.6,
+     "waktu_menit": 157,
+     "kecepatan": 34,
+     "tunda_menit": 15,
+     "macet_parah_km": 0.2,
      "macet_km": 0.0,
-     "padat_km": 3.3,
+     "padat_km": 4.8,
      "persen": {
-      "hijau": 93,
-      "oranye": 4,
-      "merah": 3
+      "hijau": 94,
+      "oranye": 5,
+      "merah": 0
      },
-     "kategori": "Ramai lancar"
+     "kategori": "Lancar"
     },
     {
      "arah": "Batas Prov. Jambi → Peninggalan",
      "jarak_km": 89.0,
-     "waktu_menit": 159,
+     "waktu_menit": 157,
      "kecepatan": 34,
-     "tunda_menit": 26,
-     "macet_parah_km": 0.0,
+     "tunda_menit": 24,
+     "macet_parah_km": 0.3,
      "macet_km": 0.0,
-     "padat_km": 10.7,
+     "padat_km": 5.9,
      "persen": {
-      "hijau": 88,
-      "oranye": 12,
+      "hijau": 93,
+      "oranye": 7,
       "merah": 0
      },
-     "kategori": "Ramai lancar"
+     "kategori": "Lancar"
     }
    ]
   }
@@ -120,6 +120,6 @@
  "titik": [],
  "kuota_google": {
   "bulan": "2026-12",
-  "pakai": 156
+  "pakai": 162
  }
 }
