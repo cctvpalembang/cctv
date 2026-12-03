@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-03T21:05:47Z",
+ "updated": "2026-12-03T21:45:49Z",
  "sumber": "NASA FIRMS (VIIRS S-NPP, VIIRS NOAA-20, VIIRS NOAA-21, MODIS)",
- "jumlah": 44,
+ "jumlah": 47,
  "tinggi": 0,
  "teratas": [
   {
@@ -9,11 +9,11 @@
    "jumlah": 6
   },
   {
-   "daerah": "Ogan Ilir",
-   "jumlah": 5
+   "daerah": "Ogan Komering Ilir",
+   "jumlah": 6
   },
   {
-   "daerah": "OKU Timur",
+   "daerah": "Ogan Ilir",
    "jumlah": 5
   }
  ]
