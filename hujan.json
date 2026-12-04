@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-04T11:13:57Z",
+ "updated": "2026-12-04T12:05:45Z",
  "sumber": "SITAJIR PUPR Kota Palembang",
  "pos": [
   {
    "pos": "Palembang",
-   "jam": "18.00",
-   "waktu": "2026-12-04T18:00:00Z",
-   "mm": 929.0,
-   "intensitas": "Hujan Sangat Lebat",
+   "jam": "19.00",
+   "waktu": "2026-12-04T19:00:00Z",
+   "mm": 15.5,
+   "intensitas": "Hujan Lebat",
    "url": "https://sdakotapalembang.higertech.com/Station/Detail/pos-arr-ilir-timur-1"
   }
  ]
