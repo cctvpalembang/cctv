@@ -215,6 +215,8 @@ footer a{color:inherit}
 <div class="bar">
   <span class="wil" role="group" aria-label="Wilayah"><button id="wAll" aria-pressed="true">Semua wilayah</button><button id="wPlg" aria-pressed="false">Palembang</button><button id="wBya" aria-pressed="false">Banyuasin</button></span>
   <button id="tourBtn" title="Layar penuh, kamera berganti otomatis">▶ Mode Tur</button>
+  <button class="shFoto" title="Gabungkan kamera yang sedang tampil jadi satu foto, lalu bagikan ke WhatsApp">📷 Foto ke WA</button>
+  <button class="shVid" title="Rekam 6 detik kamera yang sedang tampil, lalu bagikan ke WhatsApp">🎥 Video 6 dtk ke WA</button>
   <button id="fOn" aria-pressed="true">Hanya online</button>
   <button id="fAll" aria-pressed="false">Semua</button>
   <button id="fOff" aria-pressed="false">Offline</button>
@@ -259,6 +261,8 @@ footer a{color:inherit}
     <span class="sp"></span>
     <span id="tClk2"></span>
     <span id="tPos" style="color:#8fb3c0;font-size:14px"></span>
+    <button class="shFoto" title="Foto kamera yang tampil, bagikan ke WhatsApp">📷 Foto ke WA</button>
+    <button class="shVid" title="Rekam 6 detik kamera yang tampil, bagikan ke WhatsApp">🎥 Video 6 dtk ke WA</button>
     <button id="tFs">⛶ Layar penuh</button>
     <button id="tX">Keluar</button>
   </div>
@@ -861,6 +865,65 @@ $('logout').onclick=()=>{try{localStorage.removeItem('cctvAuth');sessionStorage.
     for(const k of Object.keys(NAMA)){const [h,mm]=(jadwal[k]||'').split(':').map(Number);const target=h*60+mm,id=hari+k;
       if(m>=target&&m<target+3&&!sudah.includes(id)){sudah+=id+';';putar(NAMA[k]);break}}};
   muat();setInterval(muat,3*3600000);setInterval(cek,15000);
+}
+
+// ===== BAGIKAN KE WHATSAPP: foto / video 6 detik dari kamera yang sedang tampil (grid atau mode tur) =====
+{
+  const DETIK=6,MAKS=9,CW=640,CH=360,HEAD=44;
+  const toast=t=>{let d=document.getElementById('shToast');if(!d){d=document.createElement('div');d.id='shToast';
+      d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99;background:#0b3040;color:#fff;border:1px solid #ff2e7e;border-radius:10px;padding:10px 16px;font:600 15px Inter,sans-serif;max-width:90vw;text-align:center;box-shadow:0 4px 18px #0008';document.body.append(d)}
+    d.textContent=t;d.hidden=false;clearTimeout(d._t);d._t=setTimeout(()=>d.hidden=true,6000)};
+  const wib=()=>new Date().toLocaleString('id-ID',{timeZone:'Asia/Jakarta',weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})+' WIB';
+  // video yang sedang terlihat dan sudah berjalan (bukan kotak azan)
+  const ambil=()=>[...document.querySelectorAll('video')].filter(v=>{if(v.closest('#azan'))return false;const r=v.getBoundingClientRect();
+      return v.offsetParent&&v.readyState>=2&&v.videoWidth&&r.width>40&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth})
+    .sort((a,b)=>{const x=a.getBoundingClientRect(),y=b.getBoundingClientRect();return (x.width*x.height>y.width*y.height*3?-1:0)||x.top-y.top||x.left-y.left}).slice(0,MAKS);
+  const judul=v=>{const c=v.closest('.cam');if(c){const l=c.querySelector('.loc');return 'Cam '+c.dataset.i+(l&&!l.classList.contains('ph')?' · '+l.textContent:'')}
+    if(v.closest('#tMain')){const n=document.getElementById('tNo'),m=document.getElementById('tName');return (n?n.textContent:'')+' · '+(m?m.textContent:'')}
+    const t=v.closest('.tc');return t?t.textContent.trim().replace(/\s+/g,' ').slice(0,60):''};
+  const susun=vs=>{const n=vs.length,cols=n<=1?1:n<=4?2:3,rows=Math.ceil(n/cols);
+    const cv=document.createElement('canvas');cv.width=cols*CW;cv.height=rows*CH+HEAD;return {cv,cols,rows}};
+  const gambar=(ctx,cv,vs,cols)=>{ctx.fillStyle='#000';ctx.fillRect(0,0,cv.width,cv.height);
+    ctx.fillStyle='#06222e';ctx.fillRect(0,0,cv.width,HEAD);ctx.fillStyle='#ff2e7e';ctx.fillRect(0,HEAD-3,cv.width,3);
+    ctx.fillStyle='#fff';ctx.font='700 22px Inter,sans-serif';ctx.textBaseline='middle';ctx.fillText('CCTV SUMSEL',14,HEAD/2);
+    ctx.font='500 18px Inter,sans-serif';ctx.textAlign='right';ctx.fillText(wib(),cv.width-14,HEAD/2);ctx.textAlign='left';
+    vs.forEach((v,k)=>{const x=(k%cols)*CW,y=HEAD+Math.floor(k/cols)*CH,vw=v.videoWidth,vh=v.videoHeight,s=Math.min(CW/vw,CH/vh),w=vw*s,h=vh*s;
+      try{ctx.drawImage(v,x+(CW-w)/2,y+(CH-h)/2,w,h)}catch(e){}
+      const t=judul(v);if(t){ctx.font='600 16px Inter,sans-serif';const tw=ctx.measureText(t).width+12;ctx.fillStyle='#000a';ctx.fillRect(x,y+CH-26,tw,26);ctx.fillStyle='#fff';ctx.fillText(t,x+6,y+CH-13)}
+      ctx.strokeStyle='#000';ctx.lineWidth=2;ctx.strokeRect(x,y,CW,CH)})};
+  const bagikan=async(blob,nama,jenis)=>{const file=new File([blob],nama,{type:blob.type});const teks='CCTV SUMSEL · '+wib();
+    if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text:teks});return}catch(e){if(e&&e.name==='AbortError')return}}
+    // laptop/PC: unduh file, lalu buka WhatsApp Web untuk melampirkannya
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nama;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+    window.open('https://wa.me/?text='+encodeURIComponent(teks),'_blank','noopener');
+    toast(jenis+' sudah diunduh ('+nama+'). Di WhatsApp yang terbuka, pilih kontak lalu lampirkan file itu.')};
+  const stamp=()=>{const d=new Date(Date.now()+7*3600000).toISOString();return d.slice(0,10).replace(/-/g,'')+'_'+d.slice(11,19).replace(/:/g,'')};
+  const kosong=()=>toast('Belum ada video kamera yang berjalan di layar. Tunggu video Palembang tampil (kamera Banyuasin dibuka di situs resmi, jadi tidak bisa ikut).');
+  const tercemar=()=>toast('Browser menolak mengambil gambar video ini (mode ringan / pemutar bawaan). Matikan Mode ringan di menu ⋯ Lainnya, lalu coba lagi.');
+  let sibuk=false;
+  const foto=async()=>{if(sibuk)return;const vs=ambil();if(!vs.length)return kosong();
+    const {cv,cols}=susun(vs);const ctx=cv.getContext('2d');gambar(ctx,cv,vs,cols);
+    let blob;try{blob=await new Promise((ok,no)=>{try{cv.toBlob(b=>b?ok(b):no(),'image/jpeg',.88)}catch(e){no(e)}})}catch(e){return tercemar()}
+    bagikan(blob,'CCTV_SUMSEL_'+stamp()+'.jpg','Foto')};
+  const video=async()=>{if(sibuk)return;const vs=ambil();if(!vs.length)return kosong();
+    if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream)return toast('Browser ini belum bisa merekam video. Pakai 📷 Foto, atau buka di Chrome terbaru.');
+    const {cv,cols}=susun(vs);const ctx=cv.getContext('2d');gambar(ctx,cv,vs,cols);
+    try{cv.toDataURL('image/jpeg',.1)}catch(e){return tercemar()}
+    const tipe=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'';
+    const rec=new MediaRecorder(cv.captureStream(25),tipe?{mimeType:tipe,videoBitsPerSecond:3000000}:{});const bag=[];
+    rec.ondataavailable=e=>{if(e.data&&e.data.size)bag.push(e.data)};
+    sibuk=true;const btns=[...document.querySelectorAll('.shVid')];
+    const done=new Promise(ok=>rec.onstop=ok);rec.start(500);const t0=performance.now();
+    await new Promise(ok=>{const f=()=>{const s=(performance.now()-t0)/1000;gambar(ctx,cv,vs,cols);
+        ctx.fillStyle='#e53935';ctx.beginPath();ctx.arc(cv.width-18,HEAD+18,8,0,7);ctx.fill();
+        btns.forEach(b=>b.textContent='⏺ Merekam… '+Math.max(0,Math.ceil(DETIK-s)));
+        if(s<DETIK)requestAnimationFrame(f);else ok()};f()});
+    rec.stop();await done;sibuk=false;btns.forEach(b=>b.textContent='🎥 Video 6 dtk ke WA');
+    const mp4=(rec.mimeType||tipe).includes('mp4');const blob=new Blob(bag,{type:mp4?'video/mp4':'video/webm'});
+    if(!blob.size)return toast('Rekaman kosong. Coba lagi.');
+    bagikan(blob,'CCTV_SUMSEL_'+stamp()+(mp4?'.mp4':'.webm'),'Video')};
+  document.querySelectorAll('.shFoto').forEach(b=>b.onclick=foto);
+  document.querySelectorAll('.shVid').forEach(b=>b.onclick=video);
 }
 </script>
 </body>
