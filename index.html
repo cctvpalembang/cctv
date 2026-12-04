@@ -353,6 +353,19 @@ async function probeAll(){
   await Promise.all(Array.from({length:8},work));
   counts();apply();
 }
+// ===== KAMERA HITAM: gambar hampir seluruhnya hitam ±15 detik -> disembunyikan 10 menit (mode Hanya online), lalu dicoba lagi =====
+{
+  const cv=document.createElement('canvas');cv.width=64;cv.height=36;const x=cv.getContext('2d',{willReadFrequently:true});
+  setInterval(()=>{let ubah=false;const now=Date.now();
+    for(const c of urut){
+      if(c.gelap&&now>=c.gelap){c.gelap=0;ubah=true}
+      if(!c.hls||!c.v||c.v.paused||c.v.readyState<2||!c.v.videoWidth)continue;
+      let r;try{x.drawImage(c.v,0,0,64,36);const d=x.getImageData(0,0,64,36).data;let dk=0;
+        for(let j=0;j<d.length;j+=4)if(d[j]*.3+d[j+1]*.59+d[j+2]*.11<32)dk++;r=dk/(d.length/4)}catch(e){continue}
+      c.dk=r>=.93?(c.dk||0)+1:0;
+      if(c.dk>=3){c.dk=0;c.gelap=now+600000;stop(c);ubah=true}}
+    if(ubah){counts();apply()}},5000);
+}
 function counts(){
   $('nOn').textContent=urut.filter(c=>c.status==='on').length;
   $('nOff').textContent=urut.filter(c=>c.status==='off').length;
@@ -362,7 +375,7 @@ function apply(){
   const q=$('q').value.trim();
   for(const c of urut){
     const n=nama(c.i).toLowerCase();
-    const okF=filter==='all'||(filter==='on'?c.status!=='off':c.status==='off');
+    const okF=filter==='all'||(filter==='on'?c.status!=='off'&&!(c.gelap&&Date.now()<c.gelap):c.status==='off');
     c.el.hidden=!(okF&&(!q||String(c.i)===q||n.includes(q.toLowerCase())));
   }
   for(const b of ['On','All','Off'])$('f'+b).setAttribute('aria-pressed',filter===b.toLowerCase());
