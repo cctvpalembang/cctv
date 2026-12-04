@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T17:05:43Z",
+ "updated": "2026-12-04T19:05:44Z",
  "sumber": "Google",
  "ruas": [
   {
@@ -9,32 +9,32 @@
     {
      "arah": "Palembang → Betung",
      "jarak_km": 55.6,
-     "waktu_menit": 134,
-     "kecepatan": 25,
-     "tunda_menit": 26,
-     "macet_parah_km": 4.4,
+     "waktu_menit": 124,
+     "kecepatan": 27,
+     "tunda_menit": 15,
+     "macet_parah_km": 1.7,
      "macet_km": 0.0,
-     "padat_km": 5.7,
+     "padat_km": 6.2,
      "persen": {
-      "hijau": 82,
-      "oranye": 10,
-      "merah": 8
+      "hijau": 86,
+      "oranye": 11,
+      "merah": 3
      },
-     "kategori": "Padat"
+     "kategori": "Ramai lancar"
     },
     {
      "arah": "Betung → Palembang",
      "jarak_km": 55.6,
-     "waktu_menit": 135,
+     "waktu_menit": 132,
      "kecepatan": 25,
-     "tunda_menit": 28,
-     "macet_parah_km": 7.7,
+     "tunda_menit": 26,
+     "macet_parah_km": 4.4,
      "macet_km": 0.0,
-     "padat_km": 5.2,
+     "padat_km": 3.2,
      "persen": {
-      "hijau": 77,
-      "oranye": 9,
-      "merah": 14
+      "hijau": 86,
+      "oranye": 6,
+      "merah": 8
      },
      "kategori": "Padat"
     }
@@ -63,15 +63,15 @@
     {
      "arah": "Peninggalan → Sei Lilin → Betung",
      "jarak_km": 77.6,
-     "waktu_menit": 122,
-     "kecepatan": 38,
-     "tunda_menit": 3,
+     "waktu_menit": 118,
+     "kecepatan": 40,
+     "tunda_menit": 0,
      "macet_parah_km": 0.0,
      "macet_km": 0.0,
-     "padat_km": 0.7,
+     "padat_km": 0.0,
      "persen": {
-      "hijau": 99,
-      "oranye": 1,
+      "hijau": 100,
+      "oranye": 0,
       "merah": 0
      },
      "kategori": "Lancar"
@@ -90,10 +90,10 @@
      "tunda_menit": 0,
      "macet_parah_km": 0.0,
      "macet_km": 0.0,
-     "padat_km": 1.0,
+     "padat_km": 0.2,
      "persen": {
-      "hijau": 99,
-      "oranye": 1,
+      "hijau": 100,
+      "oranye": 0,
       "merah": 0
      },
      "kategori": "Lancar"
@@ -101,15 +101,15 @@
     {
      "arah": "Batas Prov. Jambi → Peninggalan",
      "jarak_km": 89.0,
-     "waktu_menit": 133,
-     "kecepatan": 40,
+     "waktu_menit": 129,
+     "kecepatan": 41,
      "tunda_menit": 0,
      "macet_parah_km": 0.0,
      "macet_km": 0.0,
-     "padat_km": 1.2,
+     "padat_km": 0.0,
      "persen": {
-      "hijau": 99,
-      "oranye": 1,
+      "hijau": 100,
+      "oranye": 0,
       "merah": 0
      },
      "kategori": "Lancar"
@@ -120,6 +120,6 @@
  "titik": [],
  "kuota_google": {
   "bulan": "2026-12",
-  "pakai": 372
+  "pakai": 378
  }
 }
