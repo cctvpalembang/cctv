@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T19:05:43Z",
+ "updated": "2026-12-06T21:05:47Z",
  "sumber": "Google",
  "ruas": [
   {
@@ -9,12 +9,12 @@
     {
      "arah": "Palembang → Betung",
      "jarak_km": 55.6,
-     "waktu_menit": 137,
-     "kecepatan": 24,
-     "tunda_menit": 28,
+     "waktu_menit": 143,
+     "kecepatan": 23,
+     "tunda_menit": 35,
      "macet_parah_km": 5.5,
      "macet_km": 0.0,
-     "padat_km": 5.0,
+     "padat_km": 5.1,
      "persen": {
       "hijau": 81,
       "oranye": 9,
@@ -25,18 +25,18 @@
     {
      "arah": "Betung → Palembang",
      "jarak_km": 55.6,
-     "waktu_menit": 142,
+     "waktu_menit": 140,
      "kecepatan": 24,
-     "tunda_menit": 35,
-     "macet_parah_km": 7.5,
+     "tunda_menit": 33,
+     "macet_parah_km": 2.2,
      "macet_km": 0.0,
-     "padat_km": 3.7,
+     "padat_km": 5.2,
      "persen": {
-      "hijau": 80,
-      "oranye": 7,
-      "merah": 14
+      "hijau": 87,
+      "oranye": 9,
+      "merah": 4
      },
-     "kategori": "Padat"
+     "kategori": "Ramai lancar"
     }
    ]
   },
@@ -47,8 +47,8 @@
     {
      "arah": "Betung → Sei Lilin → Peninggalan",
      "jarak_km": 77.6,
-     "waktu_menit": 124,
-     "kecepatan": 37,
+     "waktu_menit": 118,
+     "kecepatan": 39,
      "tunda_menit": 0,
      "macet_parah_km": 0.0,
      "macet_km": 0.0,
@@ -68,7 +68,7 @@
      "tunda_menit": 0,
      "macet_parah_km": 0.0,
      "macet_km": 0.0,
-     "padat_km": 0.3,
+     "padat_km": 0.0,
      "persen": {
       "hijau": 100,
       "oranye": 0,
@@ -85,12 +85,12 @@
     {
      "arah": "Peninggalan → Batas Prov. Jambi",
      "jarak_km": 89.0,
-     "waktu_menit": 133,
-     "kecepatan": 40,
+     "waktu_menit": 136,
+     "kecepatan": 39,
      "tunda_menit": 0,
      "macet_parah_km": 0.0,
      "macet_km": 0.0,
-     "padat_km": 0.2,
+     "padat_km": 0.0,
      "persen": {
       "hijau": 100,
       "oranye": 0,
@@ -106,10 +106,10 @@
      "tunda_menit": 0,
      "macet_parah_km": 0.0,
      "macet_km": 0.0,
-     "padat_km": 1.0,
+     "padat_km": 0.0,
      "persen": {
-      "hijau": 99,
-      "oranye": 1,
+      "hijau": 100,
+      "oranye": 0,
       "merah": 0
      },
      "kategori": "Lancar"
@@ -120,6 +120,6 @@
  "titik": [],
  "kuota_google": {
   "bulan": "2026-12",
-  "pakai": 570
+  "pakai": 576
  }
 }
