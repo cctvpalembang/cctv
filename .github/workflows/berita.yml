@@ -34,6 +34,12 @@ jobs:
       - name: Hasil sepak bola (ESPN)
         run: python3 scripts/bola.py bola.json
         continue-on-error: true
+      - name: Instagram PU (Graph API)
+        run: python3 scripts/instagram.py instagram.json
+        continue-on-error: true
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
       - name: Commit jika berubah
         run: |
           git add news.json
@@ -41,6 +47,7 @@ jobs:
           [ -f hotspot.json ] && git add hotspot.json
           [ -f hujan.json ] && git add hujan.json
           [ -f bola.json ] && git add bola.json
+          [ -f instagram.json ] && git add instagram.json
           if git diff --cached --quiet; then echo "tidak ada perubahan"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
