@@ -62,12 +62,37 @@ def parse(xml_bytes):
     return out
 
 
+def blokir():
+    import os
+    try:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "berita_blokir.txt"), encoding="utf-8") as f:
+            return [norm(x) for x in f if x.strip() and not x.lstrip().startswith("#")]
+    except OSError:
+        return []
+
+
+BLOKIR = []
+
+
+def basi(b):
+    """Berita lama: ada di daftar blokir, atau judul/link menyebut tahun sebelum tahun ini."""
+    judul = re.sub(r"[^a-z0-9 ]", "", b["title"].lower())
+    if any(k and k in judul for k in BLOKIR):
+        return True
+    th = time.gmtime().tm_year
+    return any(2000 <= int(y) < th for y in re.findall(r"(?<!\d)(20\d\d)(?!\d)", b["title"] + " " + b["link"]))
+
+
 def relevan(b):
     t = b["title"].lower()
+    if basi(b):
+        return False
     return ada(t, TOPIK) and (ada(t, LOKASI_SUMSEL) or any(m in b["source"].lower().replace(" ", "") for m in MEDIA_SUMSEL))
 
 
 def main(out_path):
+    global BLOKIR
+    BLOKIR = blokir()
     semua, gagal = [], 0
     for qs in queries():
         url = "https://news.google.com/rss/search?" + urllib.parse.urlencode(

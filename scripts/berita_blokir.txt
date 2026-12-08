@@ -1,0 +1,3 @@
+# Berita yang tidak boleh tampil di pita (mis. berita lama yang diberi tanggal baru oleh Google News).
+# Satu potongan judul per baris (huruf besar/kecil tidak berpengaruh). Baris diawali # diabaikan.
+Kapolda Sumsel Jelaskan Sebab Kecelakaan di Jalinsum Muratara
