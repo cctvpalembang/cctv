@@ -46,7 +46,9 @@ def main(out):
         semua = []
         for kd in kode:
             try:
-                semua += [x for x in map(hasil, ambil(kd, hari)) if x]
+                evs = ambil(kd, hari)
+                print(f"{kd}: {len(evs)} event", (json.dumps(evs[0])[:600] if evs else ""), file=sys.stderr)
+                semua += [x for x in map(hasil, evs) if x]
             except Exception as e:
                 print(f"{kd}: gagal ({e})", file=sys.stderr)
             time.sleep(0.3)
