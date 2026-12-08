@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-08T21:05:46Z",
+ "updated": "2026-12-08T22:05:42Z",
  "sumber": "NASA FIRMS (VIIRS S-NPP, VIIRS NOAA-20, VIIRS NOAA-21, MODIS)",
- "jumlah": 151,
+ "jumlah": 155,
  "tinggi": 5,
  "teratas": [
   {
    "daerah": "PALI",
-   "jumlah": 33
+   "jumlah": 34
   },
   {
    "daerah": "OKU Selatan",
