@@ -213,7 +213,7 @@ footer a{color:inherit}
   </div>
 </header>
 <div class="bar">
-  <span class="wil" role="group" aria-label="Wilayah"><button id="wAll" aria-pressed="true">Semua wilayah</button><button id="wPlg" aria-pressed="false">Palembang</button><button id="wBya" aria-pressed="false">Banyuasin</button></span>
+  <span class="wil" role="group" aria-label="Wilayah"><button id="wAll" aria-pressed="true">Semua wilayah</button><button id="wPlg" aria-pressed="false">Palembang</button><button id="wBya" aria-pressed="false">Banyuasin</button><button id="wTol" aria-pressed="false">Jalan Tol</button></span>
   <button id="tourBtn" title="Layar penuh, kamera berganti otomatis">▶ Mode Tur</button>
   <button class="shFoto" title="Gabungkan kamera yang sedang tampil jadi satu foto, lalu bagikan ke WhatsApp">📷 Foto ke WA</button>
   <button class="shVid" title="Rekam 6 detik kamera yang sedang tampil, lalu bagikan ke WhatsApp">🎥 Video 6 dtk ke WA</button>
@@ -238,6 +238,7 @@ footer a{color:inherit}
 </div>
 <main>
 <section class="rg" id="rPlg"><h2 class="reg">Kota Palembang</h2><div class="grid" id="grid"></div></section>
+<section class="rg" id="rTol"><h2 class="reg">Jalan Tol</h2><div class="grid" id="gridT"></div></section>
 <section class="rg" id="rBya"><h2 class="reg">Kabupaten Banyuasin <small>dibuka di situs resmi (tab baru)</small></h2><div class="bbar"><button id="mwBuka" title="Buka kamera Banyuasin sebagai jendela-jendela terpisah yang tersusun rapi di layar">🪟 Multi-window</button><button id="mwN" title="Jumlah jendela per layar">Per layar: 6</button><button id="mwTutup">✖ Tutup semua jendela</button><small id="mwKet">Lewati cek Cloudflare sekali di jendela pertama, lalu tekan Multi-window lagi. Khusus laptop/PC.</small><small id="mwUrut" style="flex-basis:100%"></small></div><div class="grid" id="gridB"></div></section>
 </main>
 <footer>Halaman tidak resmi, bukan situs Pemerintah Kota Palembang maupun Kabupaten Banyuasin. Video Palembang diputar langsung dari stream.palembang.go.id; kamera Banyuasin dibuka di cctv.banyuasinkab.go.id karena situs itu tidak mengizinkan diputar dari situs lain; ketersediaan tergantung server sumber. Hanya kamera yang terlihat di layar yang diputar, agar hemat kuota.</footer>
@@ -288,7 +289,8 @@ const LOKASI={
   21:"Samsat", 22:"", 23:"", 24:"Darma Agung - Burlian (KM 7)", 25:"Parkir BKB", 26:"Disdukcapil (Demang Lebar Daun)", 27:"", 28:"Kambang Iwak", 29:"", 30:"Arah Ampera",
   31:"", 32:"", 33:"", 34:"", 35:"", 36:"Pasar 16", 37:"Depan Satpol PP", 38:"Lampu Merah Kol. Atmo", 39:"Bank Sumsel Atmo", 40:"Taman Siswa 1",
   41:"Taman Siswa 2", 42:"Simpang Boom Baru", 43:"", 44:"Simpang Kampus", 45:"Simpang Bandara", 46:"", 47:"Taman Siswa 3", 48:"Simpang Soekarno Hatta", 49:"", 50:"Simpang (belum diketahui)",
-  51:"Tol Palindra 01+600 A", 52:"Tol Palindra 01+600 B", 53:"Akses Tol Prabumulih (entrance)", 54:"Gerbang Tol Bayung Lencir", 55:"Terminal Alang-Alang Lebar"
+  51:"Tol Palindra 01+600 A", 52:"Tol Palindra 01+600 B", 53:"Akses Tol Prabumulih (entrance)", 54:"Tol Bayung Lencir–Jambi: GT Bayung Lencir (entrance)", 55:"Terminal Alang-Alang Lebar",
+  56:"Tol Palindra 02+600 A", 57:"Tol Palindra 02+600 B", 58:"Tol Palindra 03+600 A", 59:"Tol Palindra 03+600 B", 60:"Tol Bayung Lencir–Jambi: GT Muaro Sebapo (entrance)", 61:"Tol Bayung Lencir–Jambi 09+650 A", 62:"Tol Bayung Lencir–Jambi 09+650 B", 63:"Tol Bayung Lencir–Jambi 10+650 A", 64:"Tol Bayung Lencir–Jambi 10+650 B", 65:"Tol Bayung Lencir–Jambi 11+950 A", 66:"Tol Bayung Lencir–Jambi 11+950 B", 67:"Tol Bayung Lencir–Jambi 12+700 A", 68:"Tol Bayung Lencir–Jambi 12+700 B", 69:"Tol Bayung Lencir–Jambi 13+900 A", 70:"Tol Bayung Lencir–Jambi 13+900 B", 71:"Tol Bayung Lencir–Jambi 15+010 A", 72:"Tol Bayung Lencir–Jambi 16+095 A", 73:"Tol Bayung Lencir–Jambi 16+095 B", 74:"Tol Bayung Lencir–Jambi 16+950 A", 75:"Tol Bayung Lencir–Jambi 16+950 B", 76:"Tol Palindra: Gerbang Palembang", 77:"Tol Palindra 05+600 A", 78:"Tol Palindra 05+600 B", 79:"Tol Palindra: Gerbang Pemulutan", 80:"Tol Palindra: IC Pemulutan", 81:"Tol Palindra 10+000 A", 82:"Tol Palindra 10+000 B", 83:"Tol Palindra: IC KTM", 84:"Tol Palindra: GT KTM Rambutan", 85:"Tol Palindra 14+700 A", 86:"Tol Palindra 14+700 B", 87:"Tol Palindra 18+300 A", 88:"Tol Palindra 18+300 B", 89:"Tol Palindra: GT Indralaya"
 };
 // ===== KAMERA TAMBAHAN (sumber stream lain): nomor: alamat .m3u8 =====
 const TAMBAHAN={
@@ -296,9 +298,46 @@ const TAMBAHAN={
   52:"https://pub.hk-opt.com/LiveApp/streams/000873119738804749935559.m3u8",
   53:"https://pub2.hk-opt.com/LiveApp/streams/kqMTjIUsbFVD1692036670168.m3u8",
   54:"https://pub2.hk-opt.com/LiveApp/streams/flMmG0EOhSmI1732880230962.m3u8",
-  55:"https://mitradarat-vidstream.kemenhub.go.id/stream/AALGERBANGPINTUMASUKTERMINAL/index.m3u8"
+  55:"https://mitradarat-vidstream.kemenhub.go.id/stream/AALGERBANGPINTUMASUKTERMINAL/index.m3u8",
+  56:"https://pub.hk-opt.com/LiveApp/streams/512039039195007414780648.m3u8",
+  57:"https://pub.hk-opt.com/LiveApp/streams/098395992445733487844660.m3u8",
+  58:"https://pub.hk-opt.com/LiveApp/streams/694712410636759959803663.m3u8",
+  59:"https://pub.hk-opt.com/LiveApp/streams/823069182482598599051789.m3u8",
+  60:"https://pub2.hk-opt.com/LiveApp/streams/cO78kAVjXR5W1734753213622.m3u8",
+  61:"https://pub2.hk-opt.com/LiveApp/streams/WC7vTv1owjTr1732879982313.m3u8",
+  62:"https://pub2.hk-opt.com/LiveApp/streams/T9KsG37xQRHX1732879994486.m3u8",
+  63:"https://pub2.hk-opt.com/LiveApp/streams/0l59n4vpdKaA1732880005693.m3u8",
+  64:"https://pub2.hk-opt.com/LiveApp/streams/RdWXu6Wpq6dw1732880017529.m3u8",
+  65:"https://pub2.hk-opt.com/LiveApp/streams/0gm47wdhhhWZ1732880032431.m3u8",
+  66:"https://pub2.hk-opt.com/LiveApp/streams/9BANOfe5ZXtS1732880042720.m3u8",
+  67:"https://pub2.hk-opt.com/LiveApp/streams/N85SYqLArbQc1732880052075.m3u8",
+  68:"https://pub2.hk-opt.com/LiveApp/streams/eor1RWP6ZI4V1732880065650.m3u8",
+  69:"https://pub2.hk-opt.com/LiveApp/streams/IkqFbquUxrLB1732880072839.m3u8",
+  70:"https://pub2.hk-opt.com/LiveApp/streams/UMupbzscAaEt1732880082453.m3u8",
+  71:"https://pub2.hk-opt.com/LiveApp/streams/tGN9dJsAiTOl1732880092010.m3u8",
+  72:"https://pub2.hk-opt.com/LiveApp/streams/kJH2pdzOcDUt1732880112821.m3u8",
+  73:"https://pub2.hk-opt.com/LiveApp/streams/o8OxMF3njwaU1732880123659.m3u8",
+  74:"https://pub2.hk-opt.com/LiveApp/streams/DEQCaxT5BRk81732880134527.m3u8",
+  75:"https://pub2.hk-opt.com/LiveApp/streams/YiQHKPxepPsC1732880152564.m3u8",
+  76:"https://pub2.hk-opt.com/LiveApp/streams/180147138812973317702348.m3u8",
+  77:"https://pub2.hk-opt.com/LiveApp/streams/156545412556986213279533.m3u8",
+  78:"https://pub2.hk-opt.com/LiveApp/streams/620290052888606951595901.m3u8",
+  79:"https://pub2.hk-opt.com/LiveApp/streams/648176351556242758398370.m3u8",
+  80:"https://pub2.hk-opt.com/LiveApp/streams/100831563641835272155645.m3u8",
+  81:"https://pub2.hk-opt.com/LiveApp/streams/421187275697827865888243.m3u8",
+  82:"https://pub2.hk-opt.com/LiveApp/streams/456870316790688303611820.m3u8",
+  83:"https://pub2.hk-opt.com/LiveApp/streams/481851734189142298210171.m3u8",
+  84:"https://pub2.hk-opt.com/LiveApp/streams/953617100779184492903430.m3u8",
+  85:"https://pub2.hk-opt.com/LiveApp/streams/830420490000028390395192.m3u8",
+  86:"https://pub2.hk-opt.com/LiveApp/streams/470984176555780160791642.m3u8",
+  87:"https://pub2.hk-opt.com/LiveApp/streams/426719818405515807543344.m3u8",
+  88:"https://pub2.hk-opt.com/LiveApp/streams/429890133451227723270508.m3u8",
+  89:"https://pub2.hk-opt.com/LiveApp/streams/425149463316515625544601.m3u8"
 };
 // =====================================================================
+// ===== CLUSTER JALAN TOL: nomor kamera tol, sesuai urutan tampil =====
+const TOL=[76, 51, 52, 56, 57, 58, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 53,
+  54, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75];
 // ===== KAMERA DISEMBUNYIKAN: nomor kamera yang tidak ditampilkan sama sekali =====
 const SEMBUNYI=[31, 32, 34];
 // ===== URUTAN TAMPIL: susun nomor kamera sesuai urutan yang diinginkan =====
@@ -331,6 +370,7 @@ grid.innerHTML=urut.map(c=>`<article class="cam" id="c${c.i}" data-i="${c.i}">
 <div class="scr" tabindex="0" role="button" aria-label="Perbesar kamera ${c.i}"><video muted playsinline></video><div class="msg">Memeriksa…</div></div>
 <div class="meta"><span class="nm"><small>Cam ${c.i}</small> <span class="loc">${esc(nama(c.i)||'Lokasi belum diberi nama')}</span></span><span class="r"><span class="dot">cek</span><button class="ed" aria-label="Ubah nama lokasi kamera ${c.i}" title="Ubah nama lokasi">✎</button></span></div></article>`).join('');
 for(const c of urut){c.el=$('c'+c.i);c.v=c.el.querySelector('video');c.m=c.el.querySelector('.msg');c.d=c.el.querySelector('.dot');c.l=c.el.querySelector('.loc');c.l.classList.toggle('ph',!nama(c.i))}
+for(const i of TOL){const e=$('c'+i);if(e)$('gridT').append(e)}
 const label=i=>'Cam '+i+(nama(i)?' · '+nama(i):'');
 
 function setStatus(c,s,txt){
@@ -681,11 +721,11 @@ $('gridB').innerHTML=BANYUASIN_URUT.map(([i])=>`<article class="cam"><div class=
 }
 let wil='all';try{wil=localStorage.getItem('cctvWil')||'all'}catch(e){}
 function setW(w){wil=w;try{localStorage.setItem('cctvWil',w)}catch(e){}
-  $('hReg').textContent=w==='plg'?'Kota Palembang':w==='bya'?'Kabupaten Banyuasin':'Kota Palembang & Kabupaten Banyuasin';
-  $('rPlg').hidden=w==='bya';$('rBya').hidden=w==='plg';
-  for(const [b,v] of [['wAll','all'],['wPlg','plg'],['wBya','bya']])$(b).setAttribute('aria-pressed',w===v);
-  if(w==='bya')for(const c of urut)c.visible=false;schedule()}
-$('wAll').onclick=()=>setW('all');$('wPlg').onclick=()=>setW('plg');$('wBya').onclick=()=>setW('bya');
+  $('hReg').textContent=w==='plg'?'Kota Palembang':w==='bya'?'Kabupaten Banyuasin':w==='tol'?'Jalan Tol':'Palembang, Banyuasin & Jalan Tol';
+  $('rPlg').hidden=w!=='all'&&w!=='plg';$('rBya').hidden=w!=='all'&&w!=='bya';$('rTol').hidden=w!=='all'&&w!=='tol';
+  for(const [b,v] of [['wAll','all'],['wPlg','plg'],['wBya','bya'],['wTol','tol']])$(b).setAttribute('aria-pressed',w===v);
+  for(const c of urut){c.visible=false;io.unobserve(c.el);io.observe(c.el)}schedule()}
+$('wAll').onclick=()=>setW('all');$('wPlg').onclick=()=>setW('plg');$('wBya').onclick=()=>setW('bya');$('wTol').onclick=()=>setW('tol');
 setW(wil);
 $('lite').setAttribute('aria-pressed',LITE);
 $('lite').onclick=()=>{LITE=!LITE;try{localStorage.setItem('cctvLite',LITE?'1':'0');localStorage.setItem('cctvMaks',LITE?'1':'9')}catch(e){}location.reload()};
@@ -715,7 +755,8 @@ const BERITA={url:'https://raw.githubusercontent.com/cctvpalembang/cctv/main/new
     trk.style.setProperty('--dur',Math.max(20,(items.reduce((n,x)=>n+x.title.length+6,0)+blLen)*0.13)+'s')};
   const loadBola=async()=>{for(const u of ['https://raw.githubusercontent.com/cctvpalembang/cctv/main/bola.json','bola.json'])try{
       const j=await (await fetch(u,{cache:'no-store'})).json();if(!j||!Array.isArray(j.liga))continue;
-      bola=j.liga.filter(l=>l&&l.nama&&Array.isArray(l.hasil)&&l.hasil.length);if(terakhir)show(terakhir);return}catch(e){}};
+      const hr=d=>new Date(d.getTime()+7*36e5).toISOString().slice(0,10),kini=new Date(),ok=[hr(kini),hr(new Date(kini-864e5))];
+      bola=j.liga.map(l=>({...l,hasil:(l.hasil||[]).filter(h=>!h.waktu||ok.includes(hr(new Date(h.waktu))))})).filter(l=>l&&l.nama&&l.hasil.length);if(terakhir)show(terakhir);return}catch(e){}};
   loadBola();setInterval(loadBola,30*60000); // ±70 piksel/detik
   const parse=t=>{t=t.trim();let out=[];
     if(t[0]==='<'){const x=new DOMParser().parseFromString(t,'text/xml');

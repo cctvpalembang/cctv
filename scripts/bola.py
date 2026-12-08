@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
-"""Hasil pertandingan sepak bola terakhir (Liga Italia, Inggris, Spanyol, antar negara) -> bola.json.
-Sumber: API scoreboard publik ESPN (tanpa kunci). Per liga diambil pekan/hari pertandingan terakhir yang sudah selesai."""
+"""Hasil sepak bola HARI INI dan KEMARIN (WIB): Liga Indonesia, Italia, Inggris, Spanyol, antar negara -> bola.json.
+Sumber: API scoreboard publik ESPN (tanpa kunci). Liga tanpa laga selesai pada dua hari itu tidak ditampilkan."""
 import json, sys, time, urllib.request
 from datetime import datetime, timedelta, timezone
 
 BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer/{}/scoreboard?dates={}"
 LIGA = [
-    ("Liga Italia", ["ita.1"], 14),
-    ("Liga Inggris", ["eng.1"], 14),
-    ("Liga Spanyol", ["esp.1"], 14),
+    ("Liga Indonesia", ["idn.1"]),
+    ("Liga Italia", ["ita.1"]),
+    ("Liga Inggris", ["eng.1"]),
+    ("Liga Spanyol", ["esp.1"]),
     ("Antar negara", ["fifa.friendly", "fifa.world", "uefa.nations", "fifa.worldq.uefa", "fifa.worldq.afc",
-                      "aff.championship", "caf.nations"], 30),
+                      "aff.championship", "afc.asian.cup", "caf.nations", "uefa.euro", "conmebol.america"]),
 ]
-MAKS = 10
+MAKS = 12
 WIB = timezone(timedelta(hours=7))
 
 
@@ -20,28 +21,6 @@ def _get(url):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (cctv-palembang)"})
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.load(r).get("events", [])
-
-
-def ambil(kode, hari):
-    akhir = datetime.now(timezone.utc) + timedelta(days=1)
-    evs = []  # per hari mundur (rentang tanggal ditolak API), berhenti setelah ketemu hari dengan laga selesai
-    for d in range(hari + 1):
-        tg = (akhir - timedelta(days=d)).strftime("%Y%m%d")
-        try:
-            e = _get(BASE.format(kode, tg))
-        except Exception:
-            continue
-        evs += e
-        if any(x.get("status", {}).get("type", {}).get("completed") for x in e) and d >= 1:
-            # ambil juga 3 hari sebelumnya supaya satu pekan lengkap
-            for d2 in range(d + 1, min(d + 4, hari + 1)):
-                try:
-                    evs += _get(BASE.format(kode, (akhir - timedelta(days=d2)).strftime("%Y%m%d")))
-                except Exception:
-                    pass
-            break
-        time.sleep(0.2)
-    return evs
 
 
 def hasil(ev):
@@ -54,34 +33,33 @@ def hasil(ev):
         return None
     nm = lambda c: c.get("team", {}).get("shortDisplayName") or c.get("team", {}).get("displayName") or "?"
     t = datetime.fromisoformat(ev["date"].replace("Z", "+00:00")).astimezone(WIB)
-    return {"waktu": t.isoformat(), "tgl": t.strftime("%d/%m"), "kandang": nm(h), "tandang": nm(a),
+    return {"id": ev.get("id"), "waktu": t.isoformat(), "tgl": t.strftime("%d/%m"), "kandang": nm(h), "tandang": nm(a),
             "skor": f"{h.get('score', '?')}-{a.get('score', '?')}"}
 
 
 def main(out):
+    kini = datetime.now(WIB)
+    boleh = {kini.strftime("%d/%m"), (kini - timedelta(days=1)).strftime("%d/%m")}
+    # tanggal ESPN memakai zona AS, jadi ambil rentang sedikit lebih lebar lalu saring per tanggal WIB
+    tanggal = [(kini + timedelta(days=d)).strftime("%Y%m%d") for d in (0, -1, -2)]
     data = {"updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "sumber": "ESPN", "liga": []}
-    for nama, kode, hari in LIGA:
-        semua = []
+    for nama, kode in LIGA:
+        semua = {}
         for kd in kode:
-            try:
-                evs = ambil(kd, hari)
-                semua += [x for x in map(hasil, evs) if x]
-            except Exception as e:
-                print(f"{kd}: gagal ({e})", file=sys.stderr)
-            time.sleep(0.3)
-        if not semua:
-            print(f"{nama}: tidak ada hasil", file=sys.stderr)
-            continue
-        semua.sort(key=lambda x: x["waktu"], reverse=True)
-        # "pekan terakhir": pertandingan dalam 4 hari sebelum laga selesai terakhir
-        batas = datetime.fromisoformat(semua[0]["waktu"]) - timedelta(days=4)
-        terakhir = [x for x in semua if datetime.fromisoformat(x["waktu"]) >= batas][:MAKS]
-        terakhir.sort(key=lambda x: x["waktu"])
-        data["liga"].append({"nama": nama, "hasil": terakhir})
-        print(f"{nama}: {len(terakhir)} hasil", file=sys.stderr)
-    if not data["liga"]:
-        print("tidak ada data, bola.json tidak diubah", file=sys.stderr)
-        return
+            for tg in tanggal:
+                try:
+                    for x in map(hasil, _get(BASE.format(kd, tg))):
+                        if x and x["tgl"] in boleh:
+                            semua[x["id"]] = x
+                except Exception as e:
+                    print(f"{kd} {tg}: gagal ({e})", file=sys.stderr)
+                time.sleep(0.2)
+        daftar = sorted(semua.values(), key=lambda x: x["waktu"])[-MAKS:]
+        print(f"{nama}: {len(daftar)} hasil", file=sys.stderr)
+        if daftar:
+            for x in daftar:
+                x.pop("id", None)
+            data["liga"].append({"nama": nama, "hasil": daftar})
     with open(out, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
 
