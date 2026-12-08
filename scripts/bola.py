@@ -4,7 +4,6 @@ Sumber: API scoreboard publik ESPN (tanpa kunci). Per liga diambil pekan/hari pe
 import json, sys, time, urllib.request
 from datetime import datetime, timedelta, timezone
 
-API = "https://site.api.espn.com/apis/site/v2/sports/soccer/{}/scoreboard?dates={}-{}"
 BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer/{}/scoreboard?dates={}"
 LIGA = [
     ("Liga Italia", ["ita.1"], 14),
@@ -25,12 +24,7 @@ def _get(url):
 
 def ambil(kode, hari):
     akhir = datetime.now(timezone.utc) + timedelta(days=1)
-    awal = akhir - timedelta(days=hari)
-    try:  # rentang tanggal sekaligus
-        return _get(API.format(kode, awal.strftime("%Y%m%d"), akhir.strftime("%Y%m%d")))
-    except Exception as e:
-        print(f"{kode}: rentang gagal ({e}), coba per hari", file=sys.stderr)
-    evs = []  # cadangan: per hari mundur, berhenti setelah ketemu hari dengan laga selesai
+    evs = []  # per hari mundur (rentang tanggal ditolak API), berhenti setelah ketemu hari dengan laga selesai
     for d in range(hari + 1):
         tg = (akhir - timedelta(days=d)).strftime("%Y%m%d")
         try:
@@ -71,7 +65,6 @@ def main(out):
         for kd in kode:
             try:
                 evs = ambil(kd, hari)
-                print(f"{kd}: {len(evs)} event", (json.dumps(evs[0])[:600] if evs else ""), file=sys.stderr)
                 semua += [x for x in map(hasil, evs) if x]
             except Exception as e:
                 print(f"{kd}: gagal ({e})", file=sys.stderr)
