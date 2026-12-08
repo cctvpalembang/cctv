@@ -702,13 +702,21 @@ const BERITA={url:'https://raw.githubusercontent.com/cctvpalembang/cctv/main/new
   const tick=()=>{const d=new Date();$('tkDate').textContent=d.toLocaleDateString('id-ID',Object.assign({weekday:'long',day:'numeric',month:'long',year:'numeric'},tz))+' · '+d.toLocaleTimeString('id-ID',Object.assign({hour:'2-digit',minute:'2-digit'},tz))+' WIB'};
   tick();setInterval(tick,15000);
   $('tkSrc').textContent=BERITA.nama;
-  const show=items=>{const trk=$('tkTrk');
+  let terakhir=null,bola=[];
+  const show=items=>{const trk=$('tkTrk');terakhir=items;
     const no=(i)=>items.length>1?`<b style="color:var(--hot)">(${i+1})</b> `:'';
     const tg=x=>{const d=new Date(x.pub||'');if(isNaN(d))return'';const w=new Date(d.getTime()+7*36e5),p=n=>String(n).padStart(2,'0');
       return `<span style="color:#ffe680;font-weight:600">${p(w.getUTCDate())}/${p(w.getUTCMonth()+1)}</span> `};
     const html=items.map((x,i)=>x.link?`<a href="${esc(x.link)}" target="_blank" rel="noopener">${no(i)}${tg(x)}${esc(x.title)}${x.source?' <small style="color:#8fb3c0;font-weight:400">· '+esc(x.source)+'</small>':''}</a>`:`<span>${no(i)}${tg(x)}${esc(x.title)}</span>`).join('');
-    trk.innerHTML=html+html; // digandakan supaya berjalan tanpa putus
-    trk.style.setProperty('--dur',Math.max(20,items.reduce((n,x)=>n+x.title.length+6,0)*0.13)+'s')}; // ±70 piksel/detik
+    // Info sepak bola setelah berita bernomor terakhir
+    const bl=bola.map(l=>`<span>⚽ <b style="color:#ffe680">${esc(l.nama)}</b>: `+l.hasil.map(h=>`<small style="color:#8fb3c0">${esc(h.tgl)}</small> ${esc(h.kandang)} <b>${esc(h.skor)}</b> ${esc(h.tandang)}`).join(' · ')+'</span>');
+    const blLen=bola.reduce((n,l)=>n+l.nama.length+l.hasil.reduce((m,h)=>m+h.kandang.length+h.tandang.length+16,0),0);
+    trk.innerHTML=(html+bl.join(''))+(html+bl.join('')); // digandakan supaya berjalan tanpa putus
+    trk.style.setProperty('--dur',Math.max(20,(items.reduce((n,x)=>n+x.title.length+6,0)+blLen)*0.13)+'s')};
+  const loadBola=async()=>{for(const u of ['https://raw.githubusercontent.com/cctvpalembang/cctv/main/bola.json','bola.json'])try{
+      const j=await (await fetch(u,{cache:'no-store'})).json();if(!j||!Array.isArray(j.liga))continue;
+      bola=j.liga.filter(l=>l&&l.nama&&Array.isArray(l.hasil)&&l.hasil.length);if(terakhir)show(terakhir);return}catch(e){}};
+  loadBola();setInterval(loadBola,30*60000); // ±70 piksel/detik
   const parse=t=>{t=t.trim();let out=[];
     if(t[0]==='<'){const x=new DOMParser().parseFromString(t,'text/xml');
       out=[...x.querySelectorAll('item,entry')].map(it=>{const l=it.querySelector('link');const q=n=>(it.querySelector(n)||{}).textContent||'';return{title:q('title'),link:l?(l.getAttribute('href')||l.textContent):'',pub:q('pubDate')||q('published')||q('updated')}})}
