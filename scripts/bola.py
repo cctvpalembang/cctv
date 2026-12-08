@@ -4,26 +4,50 @@ Sumber: API scoreboard publik ESPN (tanpa kunci). Per liga diambil pekan/hari pe
 import json, sys, time, urllib.request
 from datetime import datetime, timedelta, timezone
 
-API = "https://site.api.espn.com/apis/site/v2/sports/soccer/{}/scoreboard?dates={}-{}&limit=200"
+API = "https://site.api.espn.com/apis/site/v2/sports/soccer/{}/scoreboard?dates={}-{}"
+BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer/{}/scoreboard?dates={}"
 LIGA = [
     ("Liga Italia", ["ita.1"], 14),
     ("Liga Inggris", ["eng.1"], 14),
     ("Liga Spanyol", ["esp.1"], 14),
     ("Antar negara", ["fifa.friendly", "fifa.world", "uefa.nations", "fifa.worldq.uefa", "fifa.worldq.afc",
-                      "fifa.worldq.conmebol", "fifa.worldq.concacaf", "fifa.worldq.caf", "uefa.euro", "conmebol.america",
-                      "afc.asian.cup", "aff.championship", "caf.nations"], 45),
+                      "aff.championship", "caf.nations"], 30),
 ]
 MAKS = 10
 WIB = timezone(timedelta(hours=7))
 
 
-def ambil(kode, hari):
-    akhir = datetime.now(timezone.utc) + timedelta(days=1)
-    awal = akhir - timedelta(days=hari)
-    url = API.format(kode, awal.strftime("%Y%m%d"), akhir.strftime("%Y%m%d"))
+def _get(url):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (cctv-palembang)"})
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.load(r).get("events", [])
+
+
+def ambil(kode, hari):
+    akhir = datetime.now(timezone.utc) + timedelta(days=1)
+    awal = akhir - timedelta(days=hari)
+    try:  # rentang tanggal sekaligus
+        return _get(API.format(kode, awal.strftime("%Y%m%d"), akhir.strftime("%Y%m%d")))
+    except Exception as e:
+        print(f"{kode}: rentang gagal ({e}), coba per hari", file=sys.stderr)
+    evs = []  # cadangan: per hari mundur, berhenti setelah ketemu hari dengan laga selesai
+    for d in range(hari + 1):
+        tg = (akhir - timedelta(days=d)).strftime("%Y%m%d")
+        try:
+            e = _get(BASE.format(kode, tg))
+        except Exception:
+            continue
+        evs += e
+        if any(x.get("status", {}).get("type", {}).get("completed") for x in e) and d >= 1:
+            # ambil juga 3 hari sebelumnya supaya satu pekan lengkap
+            for d2 in range(d + 1, min(d + 4, hari + 1)):
+                try:
+                    evs += _get(BASE.format(kode, (akhir - timedelta(days=d2)).strftime("%Y%m%d")))
+                except Exception:
+                    pass
+            break
+        time.sleep(0.2)
+    return evs
 
 
 def hasil(ev):
