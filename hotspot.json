@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-08T10:05:41Z",
+ "updated": "2026-12-08T11:05:45Z",
  "sumber": "NASA FIRMS (VIIRS S-NPP, VIIRS NOAA-20, VIIRS NOAA-21, MODIS)",
- "jumlah": 145,
+ "jumlah": 150,
  "tinggi": 5,
  "teratas": [
   {
@@ -9,12 +9,12 @@
    "jumlah": 33
   },
   {
-   "daerah": "Prabumulih",
-   "jumlah": 18
+   "daerah": "OKU Selatan",
+   "jumlah": 19
   },
   {
-   "daerah": "OKU Selatan",
-   "jumlah": 17
+   "daerah": "Prabumulih",
+   "jumlah": 18
   }
  ]
 }
