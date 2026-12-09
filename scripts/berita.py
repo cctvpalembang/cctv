@@ -24,10 +24,11 @@ MEDIA_SUMSEL = ["sumsel", "palembang", "sumeks", "sripoku", "palpres", "linggaup
 TOPIK = ["jalan", "jembatan", "banjir", "longsor", "kecelakaan", "laka", "tabrak", "ditabrak", "menabrak",
          "macet", "kemacetan", "tol", "lubang", "berlubang", "rusak", "genangan", "amblas", "ambles", "putus",
          "bbpjn", "balai besar", "preservasi", "aspal", "ruas", "terguling", "terbalik", "tergenang",
-         "tabrakan", "bergelombang", "hancur", "longsoran", "kebanjiran"]
+         "tabrakan", "bergelombang", "hancur", "longsoran", "kebanjiran", "kepadatan", "padat", "mogok", "jalintim",
+         "jalinsum", "laka lantas", "kecelakaan lalu lintas"]
 HARI, MAKS = 3, 40
 # Feed RSS tambahan (mis. halaman Facebook lewat FetchRSS, paket gratis: 5 postingan, update 24 jam).
-# Semua postingan dari feed ini ditampilkan (tanpa saringan kata kunci), tetap dibatasi HARI terakhir.
+# Postingan dari feed ini disaring dengan kata kunci TOPIK (jalan rusak, macet, kecelakaan, dll), dibatasi HARI terakhir.
 FEED_TAMBAHAN = [
     ("Satlantas Polres Banyuasin (FB)", "https://fetchrss.com/feed/1xb8jC9OE1j81xb8iM6qh9BK.rss"),
 ]
@@ -121,8 +122,8 @@ def ambil_tambahan():
 
 
 def relevan(b):
-    if b.get("pasti"):
-        return not basi(b)
+    if b.get("pasti"):  # feed akun Banyuasin: lokasi sudah pasti, cukup cek topik
+        return not basi(b) and ada(b["title"].lower(), TOPIK)
     t = b["title"].lower()
     if basi(b):
         return False
