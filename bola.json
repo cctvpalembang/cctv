@@ -1,38 +1,7 @@
 {
- "updated": "2026-12-09T16:05:46Z",
+ "updated": "2026-12-09T17:05:48Z",
  "sumber": "ESPN",
  "liga": [
-  {
-   "nama": "Liga Italia",
-   "hasil": [
-    {
-     "waktu": "2026-12-08T00:30:00+07:00",
-     "tgl": "08/12",
-     "kandang": "Venezia",
-     "tandang": "Sassuolo",
-     "skor": "2-1"
-    },
-    {
-     "waktu": "2026-12-08T02:45:00+07:00",
-     "tgl": "08/12",
-     "kandang": "Fiorentina",
-     "tandang": "Cagliari",
-     "skor": "3-1"
-    }
-   ]
-  },
-  {
-   "nama": "Liga Spanyol",
-   "hasil": [
-    {
-     "waktu": "2026-12-08T03:00:00+07:00",
-     "tgl": "08/12",
-     "kandang": "Sevilla",
-     "tandang": "Málaga",
-     "skor": "6-1"
-    }
-   ]
-  },
   {
    "nama": "Liga Champions",
    "hasil": [
