@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T21:05:50Z",
+ "updated": "2026-12-09T22:05:45Z",
  "sumber": "ESPN",
  "liga": [
   {
@@ -17,48 +17,6 @@
   {
    "nama": "Liga Champions",
    "hasil": [
-    {
-     "waktu": "2026-12-09T00:45:00+07:00",
-     "tgl": "09/12",
-     "kandang": "Viking FK",
-     "tandang": "Feyenoord",
-     "skor": "3-2"
-    },
-    {
-     "waktu": "2026-12-09T00:45:00+07:00",
-     "tgl": "09/12",
-     "kandang": "Villarreal",
-     "tandang": "Sabah",
-     "skor": "4-2"
-    },
-    {
-     "waktu": "2026-12-09T03:00:00+07:00",
-     "tgl": "09/12",
-     "kandang": "AEK Athens",
-     "tandang": "Galatasaray",
-     "skor": "3-3"
-    },
-    {
-     "waktu": "2026-12-09T03:00:00+07:00",
-     "tgl": "09/12",
-     "kandang": "AS Roma",
-     "tandang": "Sporting",
-     "skor": "0-0"
-    },
-    {
-     "waktu": "2026-12-09T03:00:00+07:00",
-     "tgl": "09/12",
-     "kandang": "Aston Villa",
-     "tandang": "PSG",
-     "skor": "1-1"
-    },
-    {
-     "waktu": "2026-12-09T03:00:00+07:00",
-     "tgl": "09/12",
-     "kandang": "Barcelona",
-     "tandang": "Man City",
-     "skor": "2-1"
-    },
     {
      "waktu": "2026-12-09T03:00:00+07:00",
      "tgl": "09/12",
@@ -93,6 +51,55 @@
      "kandang": "S Bratislava",
      "tandang": "Shakhtar",
      "skor": "0-3"
+    },
+    {
+     "waktu": "2026-12-10T03:00:00+07:00",
+     "tgl": "10/12",
+     "kandang": "Arsenal",
+     "tandang": "Real Madrid",
+     "skor": "2-4"
+    },
+    {
+     "waktu": "2026-12-10T03:00:00+07:00",
+     "tgl": "10/12",
+     "kandang": "Dortmund",
+     "tandang": "Inter Milan",
+     "skor": "2-1"
+    },
+    {
+     "waktu": "2026-12-10T03:00:00+07:00",
+     "tgl": "10/12",
+     "kandang": "LASK Linz",
+     "tandang": "Fenerbahce",
+     "skor": "2-2"
+    },
+    {
+     "waktu": "2026-12-10T03:00:00+07:00",
+     "tgl": "10/12",
+     "kandang": "Lens",
+     "tandang": "Bodo/Glimt",
+     "skor": "4-0"
+    },
+    {
+     "waktu": "2026-12-10T03:00:00+07:00",
+     "tgl": "10/12",
+     "kandang": "Liverpool",
+     "tandang": "FC Porto",
+     "skor": "1-2"
+    },
+    {
+     "waktu": "2026-12-10T03:00:00+07:00",
+     "tgl": "10/12",
+     "kandang": "PSV",
+     "tandang": "Atlético",
+     "skor": "1-1"
+    },
+    {
+     "waktu": "2026-12-10T03:00:00+07:00",
+     "tgl": "10/12",
+     "kandang": "Stuttgart",
+     "tandang": "Lille",
+     "skor": "0-1"
     }
    ]
   }
