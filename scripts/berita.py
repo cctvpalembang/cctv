@@ -26,6 +26,11 @@ TOPIK = ["jalan", "jembatan", "banjir", "longsor", "kecelakaan", "laka", "tabrak
          "bbpjn", "balai besar", "preservasi", "aspal", "ruas", "terguling", "terbalik", "tergenang",
          "tabrakan", "bergelombang", "hancur", "longsoran", "kebanjiran"]
 HARI, MAKS = 3, 40
+# Feed RSS tambahan (mis. halaman Facebook lewat FetchRSS, paket gratis: 5 postingan, update 24 jam).
+# Semua postingan dari feed ini ditampilkan (tanpa saringan kata kunci), tetap dibatasi HARI terakhir.
+FEED_TAMBAHAN = [
+    ("Satlantas Polres Banyuasin (FB)", "https://fetchrss.com/feed/1xb8jC9OE1j81xb8iM6qh9BK.rss"),
+]
 
 
 def q(t):
@@ -83,7 +88,38 @@ def basi(b):
     return any(2000 <= int(y) < th for y in re.findall(r"(?<!\d)(20\d\d)(?!\d)", b["title"] + " " + b["link"]))
 
 
+def judul_feed(it):
+    """Judul postingan Facebook: ambil teks judul, atau deskripsi tanpa HTML; buang teks iklan FetchRSS; pendekkan."""
+    t = (it.findtext("title") or "").strip()
+    if not t or t.lower().startswith(("photo", "video", "post")) and len(t) < 20:
+        t = re.sub(r"<[^>]+>", " ", it.findtext("description") or "")
+    t = re.sub(r"\(?Feed generated with FetchRSS\)?|Generated with FetchRSS.*", "", t, flags=re.I)
+    t = re.sub(r"\s+", " ", t).strip()
+    return t if len(t) <= 160 else t[:157].rsplit(" ", 1)[0] + "…"
+
+
+def ambil_tambahan():
+    out = []
+    for nama, url in FEED_TAMBAHAN:
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (pita-berita-cctv)"})
+            for it in ET.fromstring(urllib.request.urlopen(req, timeout=30).read()).iter("item"):
+                try:
+                    ts = parsedate_to_datetime(it.findtext("pubDate") or "").timestamp()
+                except Exception:
+                    ts = 0
+                t = judul_feed(it)
+                if t:
+                    out.append({"title": t, "link": (it.findtext("link") or "").strip(), "source": nama, "ts": ts, "pasti": True})
+            print(nama, "->", len(out), "postingan", file=sys.stderr)
+        except Exception as e:
+            print(nama, "gagal:", e, file=sys.stderr)
+    return out
+
+
 def relevan(b):
+    if b.get("pasti"):
+        return not basi(b)
     t = b["title"].lower()
     if basi(b):
         return False
@@ -104,6 +140,7 @@ def main(out_path):
             gagal += 1
             print("gagal:", e, file=sys.stderr)
         time.sleep(1)
+    semua += ambil_tambahan()
     batas = time.time() - HARI * 86400
     lihat, hasil = set(), []
     for b in sorted(semua, key=lambda b: -b["ts"]):
