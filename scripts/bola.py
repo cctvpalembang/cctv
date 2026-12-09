@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hasil sepak bola HARI INI dan KEMARIN (WIB): Liga Indonesia, Italia, Inggris, Spanyol, antar negara -> bola.json.
+"""Hasil sepak bola HARI INI dan KEMARIN (WIB): Liga Indonesia, Italia, Inggris, Spanyol, Liga Champions, antar negara -> bola.json.
 Sumber: API scoreboard publik ESPN (tanpa kunci). Liga tanpa laga selesai pada dua hari itu tidak ditampilkan."""
 import json, sys, time, urllib.request
 from datetime import datetime, timedelta, timezone
@@ -10,6 +10,7 @@ LIGA = [
     ("Liga Italia", ["ita.1"]),
     ("Liga Inggris", ["eng.1"]),
     ("Liga Spanyol", ["esp.1"]),
+    ("Liga Champions", ["uefa.champions"]),
     ("Antar negara", ["fifa.friendly", "fifa.world", "uefa.nations", "fifa.worldq.uefa", "fifa.worldq.afc",
                       "aff.championship", "afc.asian.cup", "caf.nations", "uefa.euro", "conmebol.america"]),
 ]

@@ -97,13 +97,14 @@ dialog video{display:block;width:100%;aspect-ratio:16/9;background:#000}
 @media(max-width:700px),(orientation:portrait){#tour{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 110px auto}.tside{flex-direction:row}.tside .tq{display:none}}
 @media(prefers-reduced-motion:reduce){.tprog{transition:none!important}}
 #tWall{display:none;grid-column:1/-1;gap:6px;min-height:0}
-#tour[data-mode="2"],#tour[data-mode="3"],#tour[data-mode="6"],#tour[data-mode="8"]{grid-template-rows:minmax(0,1fr) auto}
-#tour[data-mode="2"] .tmain,#tour[data-mode="2"] .tside,#tour[data-mode="3"] .tmain,#tour[data-mode="3"] .tside,#tour[data-mode="6"] .tmain,#tour[data-mode="6"] .tside,#tour[data-mode="8"] .tmain,#tour[data-mode="8"] .tside{display:none}
+#tour[data-mode="2"],#tour[data-mode="3"],#tour[data-mode="6"],#tour[data-mode="8"],#tour[data-mode="10"]{grid-template-rows:minmax(0,1fr) auto}
+#tour[data-mode="2"] .tmain,#tour[data-mode="2"] .tside,#tour[data-mode="3"] .tmain,#tour[data-mode="3"] .tside,#tour[data-mode="6"] .tmain,#tour[data-mode="6"] .tside,#tour[data-mode="8"] .tmain,#tour[data-mode="8"] .tside,#tour[data-mode="10"] .tmain,#tour[data-mode="10"] .tside{display:none}
 #tour[data-mode="2"] #tWall{display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr))}
 #tour[data-mode="3"] #tWall{display:grid;grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr))}
 #tour[data-mode="6"] #tWall{display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(3,minmax(0,1fr))}
 #tour[data-mode="8"] #tWall{display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(4,minmax(0,1fr))}
-@media(orientation:portrait){#tour[data-mode="6"] #tWall{grid-template:repeat(3,minmax(0,1fr))/repeat(2,minmax(0,1fr))}#tour[data-mode="8"] #tWall{grid-template:repeat(4,minmax(0,1fr))/repeat(2,minmax(0,1fr))}}
+#tour[data-mode="10"] #tWall{display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(5,minmax(0,1fr))}
+@media(orientation:portrait){#tour[data-mode="6"] #tWall{grid-template:repeat(3,minmax(0,1fr))/repeat(2,minmax(0,1fr))}#tour[data-mode="8"] #tWall{grid-template:repeat(4,minmax(0,1fr))/repeat(2,minmax(0,1fr))}#tour[data-mode="10"] #tWall{grid-template:repeat(5,minmax(0,1fr))/repeat(2,minmax(0,1fr))}}
 .tc{position:relative;overflow:hidden;border-radius:10px;background:#021118;cursor:zoom-in;border:2px solid transparent}
 .tc:hover{border-color:#174556}
 .tc video{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:cover}
@@ -258,7 +259,7 @@ footer a{color:inherit}
     <label class="inl" for="tInt" style="color:#8fb3c0" hidden>Ganti tiap
       <select id="tInt"><option value="5">5 detik</option><option value="8" selected>8 detik</option><option value="15">15 detik</option><option value="30">30 detik</option><option value="60">1 menit</option><option value="90">1,5 menit</option><option value="120">2 menit</option><option value="180">3 menit</option><option value="300">5 menit</option></select></label>
     <label class="inl" for="tMode" style="color:#8fb3c0" hidden>Tampilan
-      <select id="tMode"><option value="1">Sorot + 3 berikutnya</option><option value="2">Kuad 2×2 (ganti per halaman)</option><option value="6">6 kamera 3×2 (ganti per halaman)</option><option value="8">8 kamera 4×2 (ganti per halaman)</option><option value="3">Dinding 3×3 (bergulir)</option></select></label>
+      <select id="tMode"><option value="1">Sorot + 3 berikutnya</option><option value="2">Kuad 2×2 (ganti per halaman)</option><option value="6">6 kamera 3×2 (ganti per halaman)</option><option value="8">8 kamera 4×2 (ganti per halaman)</option><option value="10">10 kamera 5×2 (ganti per halaman)</option><option value="3">Dinding 3×3 (bergulir)</option></select></label>
     <span class="sp"></span>
     <span id="tClk2"></span>
     <span id="tPos" style="color:#8fb3c0;font-size:14px"></span>
@@ -337,7 +338,7 @@ const TAMBAHAN={
 // =====================================================================
 // ===== CLUSTER JALAN TOL: nomor kamera tol, sesuai urutan tampil =====
 const TOL=[76, 51, 52, 56, 57, 58, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 53,
-  54, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75];
+  54, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 55];
 // ===== KAMERA DISEMBUNYIKAN: nomor kamera yang tidak ditampilkan sama sekali =====
 const SEMBUNYI=[31, 32, 34];
 // ===== URUTAN TAMPIL: susun nomor kamera sesuai urutan yang diinginkan =====
@@ -614,7 +615,7 @@ function tVideo(i){
 }
 let tMode='1',tWallIds=[],tSlot=0,tFresh=-1;const tWall=$('tWall');
 try{tMode=localStorage.getItem('cctvTMode')||'1';$('tMode').value=tMode}catch(e){}
-const HAL={'2':4,'6':6,'8':8};// mode per halaman: jumlah kamera per halaman
+const HAL={'2':4,'6':6,'8':8,'10':10};// mode per halaman: jumlah kamera per halaman
 function tRenderWall(){
   const n=tList.length,h=HAL[tMode];let ids;
   if(h){ids=tList.slice(tPos,tPos+h);if(ids.length<h&&n>h)ids=tList.slice(Math.max(0,n-h));tFresh=-1}
@@ -699,12 +700,12 @@ const bUrl=i=>`https://cctv.banyuasinkab.go.id/stream/${i}`;
 $('gridB').innerHTML=BANYUASIN_URUT.map(([i])=>`<article class="cam"><div class="scr"><a class="lk" href="${bUrl(i)}" target="_blank" rel="noopener"><span>▶ Buka kamera ${i} ↗</span></a></div>
 <div class="meta"><span class="nm"><small>Banyuasin · Cam ${i}</small> <span class="loc${BANYUASIN[i]?'':' ph'}">${esc(BANYUASIN[i]||'Lokasi belum diberi nama')}</span></span></div></article>`).join('');
 {
-  const PIL=[4,6,9];let n=6,grup=0;const win=[];try{n=+localStorage.getItem('cctvMwN2')||6}catch(e){}if(!PIL.includes(n))n=6;
+  const PIL=[4,6,9,10];let n=6,grup=0;const win=[];try{n=+localStorage.getItem('cctvMwN2')||6}catch(e){}if(!PIL.includes(n))n=6;
   const total=BANYUASIN_URUT.length,jml=()=>Math.ceil(total/n);
   const label=()=>{$('mwN').textContent='Per layar: '+n;$('mwUrut').textContent=`Grup ${grup+1} (kiri→kanan, atas→bawah): `+BANYUASIN_URUT.slice(grup*n,grup*n+n).map(([i,nm],k)=>`${grup*n+k+1}. ${nm}`).join(' · ');$('mwBuka').textContent=jml()>1?`🪟 Multi-window (grup ${grup+1}/${jml()})`:'🪟 Multi-window'};
   $('mwN').onclick=()=>{n=PIL[(PIL.indexOf(n)+1)%PIL.length];grup=0;try{localStorage.setItem('cctvMwN2',n)}catch(e){}label()};
   $('mwBuka').onclick=()=>{
-    const cols=n===4?2:3,rows=Math.ceil(n/cols),S=window.screen;
+    const cols=n===4?2:n===10?5:3,rows=Math.ceil(n/cols),S=window.screen;
     const W=Math.floor((S.availWidth||1280)/cols),H=Math.floor((S.availHeight||720)/rows),L=S.availLeft||0,T=S.availTop||0;
     const daftar=BANYUASIN_URUT.slice(grup*n,grup*n+n);let gagal=0;
     // video Banyuasin ±1,22:1 — lebar jendela disesuaikan supaya tidak banyak ruang hitam, grid diletakkan di tengah layar
