@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T19:05:49Z",
+ "updated": "2026-12-09T20:05:44Z",
  "sumber": "ESPN",
  "liga": [
   {
@@ -67,6 +67,20 @@
      "kandang": "Napoli",
      "tandang": "Club Brugge",
      "skor": "2-1"
+    },
+    {
+     "waktu": "2026-12-10T00:45:00+07:00",
+     "tgl": "10/12",
+     "kandang": "Betis",
+     "tandang": "Como",
+     "skor": "0-0"
+    },
+    {
+     "waktu": "2026-12-10T00:45:00+07:00",
+     "tgl": "10/12",
+     "kandang": "S Bratislava",
+     "tandang": "Shakhtar",
+     "skor": "0-3"
     }
    ]
   }
