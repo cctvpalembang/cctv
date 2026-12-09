@@ -31,8 +31,8 @@ HARI, MAKS = 3, 40
 # Postingan dari feed ini disaring dengan kata kunci TOPIK (jalan rusak, macet, kecelakaan, dll), dibatasi HARI terakhir.
 FEED_TAMBAHAN = [
     ("Satlantas Polres Banyuasin (FB)", "https://fetchrss.com/feed/1xb8jC9OE1j81xb8iM6qh9BK.rss"),
-    ("", "https://rss.app/feeds/1kI268bWEePyfA0S.xml"),   # nama sumber diambil dari judul feed
-    ("", "https://rss.app/feeds/gerdj0rLv8IwjEdy.xml"),
+    ("", "https://rss.app/r/feed/1kI268bWEePyfA0S"),   # nama sumber diambil dari judul feed
+    ("", "https://rss.app/r/feed/gerdj0rLv8IwjEdy"),
 ]
 
 
@@ -109,7 +109,20 @@ def ambil_tambahan():
     for nama, url in FEED_TAMBAHAN:
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (pita-berita-cctv)"})
-            akar = ET.fromstring(urllib.request.urlopen(req, timeout=30).read())
+            isi = urllib.request.urlopen(req, timeout=30).read()
+            try:
+                akar = ET.fromstring(isi)
+            except ET.ParseError:
+                # halaman pembaca rss.app (HTML): cari alamat feed XML di dalamnya
+                h = isi.decode("utf-8", "replace")
+                m = re.search(r"https://rss\.app/feeds/[\w]+\.xml", h)
+                print(url, "bukan XML; judul halaman:", (re.search(r"<title>(.*?)</title>", h, re.S) or [None, "?"])[1][:80],
+                      "; feed ditemukan:", m.group(0) if m else None,
+                      "; link rss.app:", sorted(set(re.findall(r"https://rss\.app/[\w/.-]+", h)))[:15], file=sys.stderr)
+                if not m:
+                    raise
+                req = urllib.request.Request(m.group(0), headers={"User-Agent": "Mozilla/5.0 (pita-berita-cctv)"})
+                akar = ET.fromstring(urllib.request.urlopen(req, timeout=30).read())
             if not nama:
                 nama = re.sub(r"\s+", " ", akar.findtext("channel/title") or "Feed").strip()[:60]
             n0 = len(out)
