@@ -91,8 +91,11 @@ def basi(b):
 def judul_feed(it):
     """Judul postingan Facebook: ambil teks judul, atau deskripsi tanpa HTML; buang teks iklan FetchRSS; pendekkan."""
     t = (it.findtext("title") or "").strip()
-    if not t or t.lower().startswith(("photo", "video", "post")) and len(t) < 20:
-        t = re.sub(r"<[^>]+>", " ", it.findtext("description") or "")
+    d = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", it.findtext("description") or "")).strip()
+    d = re.sub(r"\(?Feed generated with FetchRSS\)?|Generated with FetchRSS.*", "", d, flags=re.I).strip()
+    # judul FetchRSS untuk Facebook sering terpotong atau umum ("Photos from ... post"); pakai teks lengkap postingan
+    if d and (re.match(r"(photos?|videos?|posts?) from ", t, re.I) or len(d) > len(t)):
+        t = d
     t = re.sub(r"\(?Feed generated with FetchRSS\)?|Generated with FetchRSS.*", "", t, flags=re.I)
     t = re.sub(r"\s+", " ", t).strip()
     return t if len(t) <= 160 else t[:157].rsplit(" ", 1)[0] + "…"
