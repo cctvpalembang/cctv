@@ -1,7 +1,19 @@
 {
- "updated": "2026-12-09T20:05:44Z",
+ "updated": "2026-12-09T21:05:50Z",
  "sumber": "ESPN",
  "liga": [
+  {
+   "nama": "Liga Spanyol",
+   "hasil": [
+    {
+     "waktu": "2026-12-10T02:00:00+07:00",
+     "tgl": "10/12",
+     "kandang": "Rayo",
+     "tandang": "Athletic",
+     "skor": "0-5"
+    }
+   ]
+  },
   {
    "nama": "Liga Champions",
    "hasil": [
