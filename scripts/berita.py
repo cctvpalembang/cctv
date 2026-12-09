@@ -31,8 +31,7 @@ HARI, MAKS = 3, 40
 # Postingan dari feed ini disaring dengan kata kunci TOPIK (jalan rusak, macet, kecelakaan, dll), dibatasi HARI terakhir.
 FEED_TAMBAHAN = [
     ("Satlantas Polres Banyuasin (FB)", "https://fetchrss.com/feed/1xb8jC9OE1j81xb8iM6qh9BK.rss"),
-    ("", "https://rss.app/r/feed/1kI268bWEePyfA0S"),   # nama sumber diambil dari judul feed
-    ("", "https://rss.app/r/feed/gerdj0rLv8IwjEdy"),
+    # ("", "https://rss.app/feeds/XXXX.xml"),  # rss.app: pakai alamat "RSS Feed URL" (.xml), bukan link dashboard /r/feed/
 ]
 
 
