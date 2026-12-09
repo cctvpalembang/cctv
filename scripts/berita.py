@@ -31,8 +31,8 @@ HARI, MAKS = 3, 40
 # Postingan dari feed ini disaring dengan kata kunci TOPIK (jalan rusak, macet, kecelakaan, dll), dibatasi HARI terakhir.
 FEED_TAMBAHAN = [
     ("Satlantas Polres Banyuasin (FB)", "https://fetchrss.com/feed/1xb8jC9OE1j81xb8iM6qh9BK.rss"),
-    ("", "https://rss.app/r/feed/1kI268bWEePyfA0S"),   # nama sumber diambil dari judul feed
-    ("", "https://rss.app/r/feed/gerdj0rLv8IwjEdy"),
+    ("", "https://rss.app/feeds/1kI268bWEePyfA0S.xml"),   # nama sumber diambil dari judul feed
+    ("", "https://rss.app/feeds/gerdj0rLv8IwjEdy.xml"),
 ]
 
 
@@ -154,10 +154,12 @@ def main(out_path):
     batas = time.time() - HARI * 86400
     lihat, hasil = set(), []
     for b in sorted(semua, key=lambda b: -b["ts"]):
-        k = norm(b["title"])
-        if not b["title"] or k in lihat or b["ts"] < batas or not relevan(b):
+        k = norm(b["title"])[:50]
+        if not b["title"] or k in lihat or (b["link"] and b["link"] in lihat) or b["ts"] < batas or not relevan(b):
             continue
         lihat.add(k)
+        if b["link"]:
+            lihat.add(b["link"])
         hasil.append({"title": b["title"], "link": b["link"], "source": b["source"],
                       "published": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(b["ts"]))})
     if not hasil and gagal:
