@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T00:05:48Z",
+ "updated": "2026-12-10T01:05:49Z",
  "sumber": "ESPN",
  "liga": [
   {
@@ -100,6 +100,18 @@
      "kandang": "Stuttgart",
      "tandang": "Lille",
      "skor": "0-1"
+    }
+   ]
+  },
+  {
+   "nama": "Antar negara",
+   "hasil": [
+    {
+     "waktu": "2026-12-10T06:00:00+07:00",
+     "tgl": "10/12",
+     "kandang": "Peru",
+     "tandang": "Panama",
+     "skor": "4-0"
     }
    ]
   }
