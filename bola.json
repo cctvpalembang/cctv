@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T16:05:47Z",
+ "updated": "2026-12-10T18:05:49Z",
  "sumber": "ESPN",
  "liga": [
   {
@@ -17,27 +17,6 @@
   {
    "nama": "Liga Champions",
    "hasil": [
-    {
-     "waktu": "2026-12-09T03:00:00+07:00",
-     "tgl": "09/12",
-     "kandang": "Bayern",
-     "tandang": "Slavia Prague",
-     "skor": "3-5"
-    },
-    {
-     "waktu": "2026-12-09T03:00:00+07:00",
-     "tgl": "09/12",
-     "kandang": "Man Utd",
-     "tandang": "RB Leipzig",
-     "skor": "1-1"
-    },
-    {
-     "waktu": "2026-12-09T03:00:00+07:00",
-     "tgl": "09/12",
-     "kandang": "Napoli",
-     "tandang": "Club Brugge",
-     "skor": "2-1"
-    },
     {
      "waktu": "2026-12-10T00:45:00+07:00",
      "tgl": "10/12",
