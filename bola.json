@@ -1,5 +1,30 @@
 {
- "updated": "2026-12-11T21:05:49Z",
+ "updated": "2026-12-11T22:05:43Z",
  "sumber": "ESPN",
- "liga": []
+ "liga": [
+  {
+   "nama": "Liga Italia",
+   "hasil": [
+    {
+     "waktu": "2026-12-12T02:45:00+07:00",
+     "tgl": "12/12",
+     "kandang": "Udinese",
+     "tandang": "Frosinone",
+     "skor": "2-3"
+    }
+   ]
+  },
+  {
+   "nama": "Liga Spanyol",
+   "hasil": [
+    {
+     "waktu": "2026-12-12T03:00:00+07:00",
+     "tgl": "12/12",
+     "kandang": "Elche",
+     "tandang": "Sevilla",
+     "skor": "0-0"
+    }
+   ]
+  }
+ ]
 }
