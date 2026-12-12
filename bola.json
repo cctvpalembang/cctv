@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T18:05:44Z",
+ "updated": "2026-12-12T19:05:50Z",
  "sumber": "ESPN",
  "liga": [
   {
@@ -18,6 +18,13 @@
      "kandang": "Cagliari",
      "tandang": "Venezia",
      "skor": "0-0"
+    },
+    {
+     "waktu": "2026-12-13T00:00:00+07:00",
+     "tgl": "13/12",
+     "kandang": "Lecce",
+     "tandang": "Sassuolo",
+     "skor": "0-1"
     }
    ]
   },
