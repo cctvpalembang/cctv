@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T17:05:48Z",
+ "updated": "2026-12-12T18:05:44Z",
  "sumber": "ESPN",
  "liga": [
   {
@@ -63,6 +63,13 @@
      "kandang": "Levante",
      "tandang": "Alavés",
      "skor": "3-3"
+    },
+    {
+     "waktu": "2026-12-12T22:15:00+07:00",
+     "tgl": "12/12",
+     "kandang": "Villarreal",
+     "tandang": "Rayo",
+     "skor": "2-0"
     }
    ]
   }
