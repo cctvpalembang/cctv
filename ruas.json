@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T19:05:46Z",
+ "updated": "2026-12-12T21:05:43Z",
  "sumber": "Google",
  "ruas": [
   {
@@ -9,34 +9,34 @@
     {
      "arah": "Palembang → Betung",
      "jarak_km": 55.6,
-     "waktu_menit": 118,
-     "kecepatan": 28,
-     "tunda_menit": 10,
-     "macet_parah_km": 3.9,
+     "waktu_menit": 106,
+     "kecepatan": 32,
+     "tunda_menit": 0,
+     "macet_parah_km": 0.0,
      "macet_km": 0.0,
-     "padat_km": 2.0,
+     "padat_km": 0.9,
      "persen": {
-      "hijau": 89,
-      "oranye": 4,
-      "merah": 7
+      "hijau": 98,
+      "oranye": 2,
+      "merah": 0
      },
-     "kategori": "Padat"
+     "kategori": "Lancar"
     },
     {
      "arah": "Betung → Palembang",
      "jarak_km": 55.6,
-     "waktu_menit": 122,
-     "kecepatan": 27,
-     "tunda_menit": 15,
-     "macet_parah_km": 3.1,
+     "waktu_menit": 101,
+     "kecepatan": 33,
+     "tunda_menit": 0,
+     "macet_parah_km": 0.0,
      "macet_km": 0.0,
-     "padat_km": 3.9,
+     "padat_km": 0.2,
      "persen": {
-      "hijau": 87,
-      "oranye": 7,
-      "merah": 6
+      "hijau": 100,
+      "oranye": 0,
+      "merah": 0
      },
-     "kategori": "Padat"
+     "kategori": "Lancar"
     }
    ]
   },
@@ -47,31 +47,31 @@
     {
      "arah": "Betung → Sei Lilin → Peninggalan",
      "jarak_km": 77.6,
-     "waktu_menit": 121,
-     "kecepatan": 38,
+     "waktu_menit": 124,
+     "kecepatan": 37,
      "tunda_menit": 0,
-     "macet_parah_km": 0.0,
+     "macet_parah_km": 0.9,
      "macet_km": 0.0,
      "padat_km": 0.0,
      "persen": {
-      "hijau": 100,
+      "hijau": 99,
       "oranye": 0,
-      "merah": 0
+      "merah": 1
      },
      "kategori": "Lancar"
     },
     {
      "arah": "Peninggalan → Sei Lilin → Betung",
      "jarak_km": 77.6,
-     "waktu_menit": 119,
-     "kecepatan": 39,
+     "waktu_menit": 118,
+     "kecepatan": 40,
      "tunda_menit": 0,
      "macet_parah_km": 0.0,
      "macet_km": 0.0,
-     "padat_km": 0.2,
+     "padat_km": 1.2,
      "persen": {
-      "hijau": 100,
-      "oranye": 0,
+      "hijau": 98,
+      "oranye": 2,
       "merah": 0
      },
      "kategori": "Lancar"
@@ -90,7 +90,7 @@
      "tunda_menit": 0,
      "macet_parah_km": 0.0,
      "macet_km": 0.0,
-     "padat_km": 1.1,
+     "padat_km": 0.6,
      "persen": {
       "hijau": 99,
       "oranye": 1,
@@ -106,10 +106,10 @@
      "tunda_menit": 0,
      "macet_parah_km": 0.0,
      "macet_km": 0.0,
-     "padat_km": 1.4,
+     "padat_km": 0.0,
      "persen": {
-      "hijau": 98,
-      "oranye": 2,
+      "hijau": 100,
+      "oranye": 0,
       "merah": 0
      },
      "kategori": "Lancar"
@@ -120,6 +120,6 @@
  "titik": [],
  "kuota_google": {
   "bulan": "2026-12",
-  "pakai": 1152
+  "pakai": 1158
  }
 }
