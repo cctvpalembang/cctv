@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T19:05:50Z",
+ "updated": "2026-12-12T20:05:44Z",
  "sumber": "ESPN",
  "liga": [
   {
@@ -51,6 +51,13 @@
      "kandang": "Liverpool",
      "tandang": "Leeds",
      "skor": "0-0"
+    },
+    {
+     "waktu": "2026-12-13T00:30:00+07:00",
+     "tgl": "13/12",
+     "kandang": "Man City",
+     "tandang": "Chelsea",
+     "skor": "3-3"
     }
    ]
   },
@@ -77,6 +84,13 @@
      "kandang": "Villarreal",
      "tandang": "Rayo",
      "skor": "2-0"
+    },
+    {
+     "waktu": "2026-12-13T00:30:00+07:00",
+     "tgl": "13/12",
+     "kandang": "Málaga",
+     "tandang": "Barcelona",
+     "skor": "0-6"
     }
    ]
   }
