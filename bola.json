@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T21:05:47Z",
+ "updated": "2026-12-12T22:05:43Z",
  "sumber": "ESPN",
  "liga": [
   {
@@ -25,6 +25,13 @@
      "kandang": "Lecce",
      "tandang": "Sassuolo",
      "skor": "0-1"
+    },
+    {
+     "waktu": "2026-12-13T02:45:00+07:00",
+     "tgl": "13/12",
+     "kandang": "Como",
+     "tandang": "Bologna",
+     "skor": "2-1"
     }
    ]
   },
@@ -91,6 +98,13 @@
      "kandang": "Málaga",
      "tandang": "Barcelona",
      "skor": "0-6"
+    },
+    {
+     "waktu": "2026-12-13T03:00:00+07:00",
+     "tgl": "13/12",
+     "kandang": "Betis",
+     "tandang": "Racing",
+     "skor": "1-1"
     }
    ]
   }
