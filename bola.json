@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T16:05:47Z",
+ "updated": "2026-12-12T17:05:48Z",
  "sumber": "ESPN",
  "liga": [
   {
@@ -17,6 +17,32 @@
      "tgl": "12/12",
      "kandang": "Cagliari",
      "tandang": "Venezia",
+     "skor": "0-0"
+    }
+   ]
+  },
+  {
+   "nama": "Liga Inggris",
+   "hasil": [
+    {
+     "waktu": "2026-12-12T22:00:00+07:00",
+     "tgl": "12/12",
+     "kandang": "Fulham",
+     "tandang": "Brentford",
+     "skor": "0-2"
+    },
+    {
+     "waktu": "2026-12-12T22:00:00+07:00",
+     "tgl": "12/12",
+     "kandang": "Ipswich",
+     "tandang": "Newcastle",
+     "skor": "0-3"
+    },
+    {
+     "waktu": "2026-12-12T22:00:00+07:00",
+     "tgl": "12/12",
+     "kandang": "Liverpool",
+     "tandang": "Leeds",
      "skor": "0-0"
     }
    ]
