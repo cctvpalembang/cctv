@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T13:05:50Z",
+ "updated": "2026-12-13T14:05:43Z",
  "sumber": "ESPN",
  "liga": [
   {
@@ -31,6 +31,13 @@
      "tgl": "13/12",
      "kandang": "Como",
      "tandang": "Bologna",
+     "skor": "2-1"
+    },
+    {
+     "waktu": "2026-12-13T18:30:00+07:00",
+     "tgl": "13/12",
+     "kandang": "Lazio",
+     "tandang": "AS Roma",
      "skor": "2-1"
     }
    ]
