@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T22:05:42Z",
+ "updated": "2026-12-13T23:05:47Z",
  "sumber": "ESPN",
  "liga": [
   {
@@ -140,6 +140,18 @@
      "kandang": "Real Madrid",
      "tandang": "Osasuna",
      "skor": "5-0"
+    }
+   ]
+  },
+  {
+   "nama": "Antar negara",
+   "hasil": [
+    {
+     "waktu": "2026-12-14T03:30:00+07:00",
+     "tgl": "14/12",
+     "kandang": "USA",
+     "tandang": "Jamaica",
+     "skor": "4-0"
     }
    ]
   }
