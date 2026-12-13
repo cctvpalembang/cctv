@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T19:05:47Z",
+ "updated": "2026-12-13T20:05:47Z",
  "sumber": "ESPN",
  "liga": [
   {
@@ -112,6 +112,13 @@
      "kandang": "Deportivo",
      "tandang": "Athletic",
      "skor": "1-1"
+    },
+    {
+     "waktu": "2026-12-14T00:30:00+07:00",
+     "tgl": "14/12",
+     "kandang": "Real Sociedad",
+     "tandang": "Getafe",
+     "skor": "2-0"
     }
    ]
   }
