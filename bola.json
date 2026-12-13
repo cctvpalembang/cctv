@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T14:05:43Z",
+ "updated": "2026-12-13T15:05:47Z",
  "sumber": "ESPN",
  "liga": [
   {
@@ -112,6 +112,13 @@
      "kandang": "Betis",
      "tandang": "Racing",
      "skor": "1-1"
+    },
+    {
+     "waktu": "2026-12-13T20:00:00+07:00",
+     "tgl": "13/12",
+     "kandang": "Atlético",
+     "tandang": "Valencia",
+     "skor": "2-2"
     }
    ]
   }
