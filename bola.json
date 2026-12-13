@@ -1,24 +1,10 @@
 {
- "updated": "2026-12-13T16:05:48Z",
+ "updated": "2026-12-13T17:05:48Z",
  "sumber": "ESPN",
  "liga": [
   {
    "nama": "Liga Italia",
    "hasil": [
-    {
-     "waktu": "2026-12-12T02:45:00+07:00",
-     "tgl": "12/12",
-     "kandang": "Udinese",
-     "tandang": "Frosinone",
-     "skor": "2-3"
-    },
-    {
-     "waktu": "2026-12-12T21:00:00+07:00",
-     "tgl": "12/12",
-     "kandang": "Cagliari",
-     "tandang": "Venezia",
-     "skor": "0-0"
-    },
     {
      "waktu": "2026-12-13T00:00:00+07:00",
      "tgl": "13/12",
@@ -53,27 +39,6 @@
    "nama": "Liga Inggris",
    "hasil": [
     {
-     "waktu": "2026-12-12T22:00:00+07:00",
-     "tgl": "12/12",
-     "kandang": "Fulham",
-     "tandang": "Brentford",
-     "skor": "0-2"
-    },
-    {
-     "waktu": "2026-12-12T22:00:00+07:00",
-     "tgl": "12/12",
-     "kandang": "Ipswich",
-     "tandang": "Newcastle",
-     "skor": "0-3"
-    },
-    {
-     "waktu": "2026-12-12T22:00:00+07:00",
-     "tgl": "12/12",
-     "kandang": "Liverpool",
-     "tandang": "Leeds",
-     "skor": "0-0"
-    },
-    {
      "waktu": "2026-12-13T00:30:00+07:00",
      "tgl": "13/12",
      "kandang": "Man City",
@@ -106,27 +71,6 @@
   {
    "nama": "Liga Spanyol",
    "hasil": [
-    {
-     "waktu": "2026-12-12T03:00:00+07:00",
-     "tgl": "12/12",
-     "kandang": "Elche",
-     "tandang": "Sevilla",
-     "skor": "0-0"
-    },
-    {
-     "waktu": "2026-12-12T20:00:00+07:00",
-     "tgl": "12/12",
-     "kandang": "Levante",
-     "tandang": "Alavés",
-     "skor": "3-3"
-    },
-    {
-     "waktu": "2026-12-12T22:15:00+07:00",
-     "tgl": "12/12",
-     "kandang": "Villarreal",
-     "tandang": "Rayo",
-     "skor": "2-0"
-    },
     {
      "waktu": "2026-12-13T00:30:00+07:00",
      "tgl": "13/12",
