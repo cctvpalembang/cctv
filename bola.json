@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T21:05:49Z",
+ "updated": "2026-12-14T22:05:42Z",
  "sumber": "ESPN",
  "liga": [
   {
@@ -25,6 +25,13 @@
      "kandang": "Atalanta",
      "tandang": "Genoa",
      "skor": "3-0"
+    },
+    {
+     "waktu": "2026-12-15T02:45:00+07:00",
+     "tgl": "15/12",
+     "kandang": "Juventus",
+     "tandang": "Monza",
+     "skor": "1-2"
     }
    ]
   },
@@ -37,6 +44,13 @@
      "kandang": "C Palace",
      "tandang": "Man Utd",
      "skor": "2-1"
+    },
+    {
+     "waktu": "2026-12-15T03:00:00+07:00",
+     "tgl": "15/12",
+     "kandang": "Hull",
+     "tandang": "Spurs",
+     "skor": "2-0"
     }
    ]
   },
@@ -56,6 +70,13 @@
      "kandang": "Real Madrid",
      "tandang": "Osasuna",
      "skor": "5-0"
+    },
+    {
+     "waktu": "2026-12-15T03:00:00+07:00",
+     "tgl": "15/12",
+     "kandang": "Espanyol",
+     "tandang": "Celta Vigo",
+     "skor": "1-1"
     }
    ]
   },
