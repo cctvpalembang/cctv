@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T19:05:48Z",
+ "updated": "2026-12-14T20:05:45Z",
  "sumber": "ESPN",
  "liga": [
   {
@@ -18,6 +18,13 @@
      "kandang": "Napoli",
      "tandang": "Milan",
      "skor": "1-1"
+    },
+    {
+     "waktu": "2026-12-15T00:30:00+07:00",
+     "tgl": "15/12",
+     "kandang": "Atalanta",
+     "tandang": "Genoa",
+     "skor": "3-0"
     }
    ]
   },
