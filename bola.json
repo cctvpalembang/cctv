@@ -1,24 +1,10 @@
 {
- "updated": "2026-12-15T16:05:47Z",
+ "updated": "2026-12-15T17:05:47Z",
  "sumber": "ESPN",
  "liga": [
   {
    "nama": "Liga Italia",
    "hasil": [
-    {
-     "waktu": "2026-12-14T00:00:00+07:00",
-     "tgl": "14/12",
-     "kandang": "Parma",
-     "tandang": "Fiorentina",
-     "skor": "1-0"
-    },
-    {
-     "waktu": "2026-12-14T02:45:00+07:00",
-     "tgl": "14/12",
-     "kandang": "Napoli",
-     "tandang": "Milan",
-     "skor": "1-1"
-    },
     {
      "waktu": "2026-12-15T00:30:00+07:00",
      "tgl": "15/12",
@@ -39,13 +25,6 @@
    "nama": "Liga Inggris",
    "hasil": [
     {
-     "waktu": "2026-12-14T02:00:00+07:00",
-     "tgl": "14/12",
-     "kandang": "C Palace",
-     "tandang": "Man Utd",
-     "skor": "2-1"
-    },
-    {
      "waktu": "2026-12-15T03:00:00+07:00",
      "tgl": "15/12",
      "kandang": "Hull",
@@ -58,37 +37,11 @@
    "nama": "Liga Spanyol",
    "hasil": [
     {
-     "waktu": "2026-12-14T00:30:00+07:00",
-     "tgl": "14/12",
-     "kandang": "Real Sociedad",
-     "tandang": "Getafe",
-     "skor": "2-0"
-    },
-    {
-     "waktu": "2026-12-14T03:00:00+07:00",
-     "tgl": "14/12",
-     "kandang": "Real Madrid",
-     "tandang": "Osasuna",
-     "skor": "5-0"
-    },
-    {
      "waktu": "2026-12-15T03:00:00+07:00",
      "tgl": "15/12",
      "kandang": "Espanyol",
      "tandang": "Celta Vigo",
      "skor": "1-1"
-    }
-   ]
-  },
-  {
-   "nama": "Antar negara",
-   "hasil": [
-    {
-     "waktu": "2026-12-14T03:30:00+07:00",
-     "tgl": "14/12",
-     "kandang": "USA",
-     "tandang": "Jamaica",
-     "skor": "4-0"
     }
    ]
   }
