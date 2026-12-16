@@ -1,49 +1,5 @@
 {
- "updated": "2026-12-16T16:05:45Z",
+ "updated": "2026-12-16T17:05:48Z",
  "sumber": "ESPN",
- "liga": [
-  {
-   "nama": "Liga Italia",
-   "hasil": [
-    {
-     "waktu": "2026-12-15T00:30:00+07:00",
-     "tgl": "15/12",
-     "kandang": "Atalanta",
-     "tandang": "Genoa",
-     "skor": "3-0"
-    },
-    {
-     "waktu": "2026-12-15T02:45:00+07:00",
-     "tgl": "15/12",
-     "kandang": "Juventus",
-     "tandang": "Monza",
-     "skor": "1-2"
-    }
-   ]
-  },
-  {
-   "nama": "Liga Inggris",
-   "hasil": [
-    {
-     "waktu": "2026-12-15T03:00:00+07:00",
-     "tgl": "15/12",
-     "kandang": "Hull",
-     "tandang": "Spurs",
-     "skor": "2-0"
-    }
-   ]
-  },
-  {
-   "nama": "Liga Spanyol",
-   "hasil": [
-    {
-     "waktu": "2026-12-15T03:00:00+07:00",
-     "tgl": "15/12",
-     "kandang": "Espanyol",
-     "tandang": "Celta Vigo",
-     "skor": "1-1"
-    }
-   ]
-  }
- ]
+ "liga": []
 }
