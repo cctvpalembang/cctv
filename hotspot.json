@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-16T05:05:43Z",
+ "updated": "2026-12-16T06:05:42Z",
  "sumber": "NASA FIRMS (VIIRS S-NPP, VIIRS NOAA-20, VIIRS NOAA-21, MODIS)",
- "jumlah": 19,
+ "jumlah": 5,
  "tinggi": 0,
  "teratas": [
   {
    "daerah": "PALI",
-   "jumlah": 9
-  },
-  {
-   "daerah": "Musi Banyuasin",
    "jumlah": 2
   },
   {
-   "daerah": "Muara Enim",
-   "jumlah": 2
+   "daerah": "Palembang",
+   "jumlah": 1
+  },
+  {
+   "daerah": "Prabumulih",
+   "jumlah": 1
   }
  ]
 }
