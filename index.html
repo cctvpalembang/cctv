@@ -700,11 +700,12 @@ $('re').onclick=probeAll;
 document.addEventListener('visibilitychange',()=>{paused=document.hidden||dlg.open||tOn;schedule()});
 // ===== CCTV BANYUASIN: [nomor kamera, nama lokasi] — urutan tampil sesuai daftar ini =====
 const BANYUASIN_URUT=[[1,"KM 13 #1"],[2,"KM 13 #2"],[6,"Simpang Y KM 15 #1"],[11,"Simpang Y KM 15 #2"],[3,"Air Batu #1"],[10,"Air Batu #2"],
-  [9,"Sembawa"],[5,"Pasar Pangkalan Balai #1"],[12,"Pasar Pangkalan Balai #2"],[4,"Betung #1"],[13,"Betung #2"],[7,"Sungai Pinang"],[8,"Gasing"],[14,"Talang Kramat"]];
+  [9,"Sembawa"],[5,"Pasar Pangkalan Balai #1"],[12,"Pasar Pangkalan Balai #2"],[4,"Betung #1"],[13,"Betung #2"],["JB","Junction Betung (Tol)","https://cctv.hkjt.web.id/stream.html?src=betjam1a-junctionbetung"],[7,"Sungai Pinang"],[8,"Gasing"],[14,"Talang Kramat"]];
 const BANYUASIN=Object.fromEntries(BANYUASIN_URUT);
-const bUrl=i=>`https://cctv.banyuasinkab.go.id/stream/${i}`;
-$('gridB').innerHTML=BANYUASIN_URUT.map(([i])=>`<article class="cam"><div class="scr"><a class="lk" href="${bUrl(i)}" target="_blank" rel="noopener"><span>▶ Buka kamera ${i} ↗</span></a></div>
-<div class="meta"><span class="nm"><small>Banyuasin · Cam ${i}</small> <span class="loc${BANYUASIN[i]?'':' ph'}">${esc(BANYUASIN[i]||'Lokasi belum diberi nama')}</span></span></div></article>`).join('');
+const BURL=Object.fromEntries(BANYUASIN_URUT.filter(e=>e[2]).map(e=>[e[0],e[2]]));
+const bUrl=i=>BURL[i]||`https://cctv.banyuasinkab.go.id/stream/${i}`;
+$('gridB').innerHTML=BANYUASIN_URUT.map(([i])=>`<article class="cam"><div class="scr"><a class="lk" href="${bUrl(i)}" target="_blank" rel="noopener"><span>▶ Buka kamera ${BURL[i]?BANYUASIN[i]:i} ↗</span></a></div>
+<div class="meta"><span class="nm"><small>${BURL[i]?'Banyuasin · Jalan Tol':'Banyuasin · Cam '+i}</small> <span class="loc${BANYUASIN[i]?'':' ph'}">${esc(BANYUASIN[i]||'Lokasi belum diberi nama')}</span></span></div></article>`).join('');
 {
   const PIL=[4,6,9,10];let n=6,grup=0;const win=[];try{n=+localStorage.getItem('cctvMwN2')||6}catch(e){}if(!PIL.includes(n))n=6;
   const total=BANYUASIN_URUT.length,jml=()=>Math.ceil(total/n);
