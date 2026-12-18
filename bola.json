@@ -1,5 +1,18 @@
 {
- "updated": "2026-12-18T19:05:53Z",
+ "updated": "2026-12-18T20:45:21Z",
  "sumber": "ESPN",
- "liga": []
+ "liga": [
+  {
+   "nama": "Liga Italia",
+   "hasil": [
+    {
+     "waktu": "2026-12-19T00:30:00+07:00",
+     "tgl": "19/12",
+     "kandang": "Frosinone",
+     "tandang": "Lazio",
+     "skor": "2-6"
+    }
+   ]
+  }
+ ]
 }
