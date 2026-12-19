@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T21:37:54Z",
+ "updated": "2026-12-19T22:05:52Z",
  "sumber": "ESPN",
  "liga": [
   {
@@ -32,6 +32,13 @@
      "kandang": "Milan",
      "tandang": "Como",
      "skor": "1-1"
+    },
+    {
+     "waktu": "2026-12-20T02:45:00+07:00",
+     "tgl": "20/12",
+     "kandang": "AS Roma",
+     "tandang": "Juventus",
+     "skor": "0-3"
     }
    ]
   },
@@ -98,6 +105,13 @@
      "kandang": "Osasuna",
      "tandang": "Villarreal",
      "skor": "1-3"
+    },
+    {
+     "waktu": "2026-12-20T03:00:00+07:00",
+     "tgl": "20/12",
+     "kandang": "Barcelona",
+     "tandang": "Real Sociedad",
+     "skor": "3-0"
     }
    ]
   }
