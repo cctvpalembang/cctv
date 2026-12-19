@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T17:05:54Z",
+ "updated": "2026-12-19T17:50:17Z",
  "sumber": "ESPN",
  "liga": [
   {
@@ -70,6 +70,13 @@
      "kandang": "Sevilla",
      "tandang": "Racing",
      "skor": "4-0"
+    },
+    {
+     "waktu": "2026-12-19T22:15:00+07:00",
+     "tgl": "19/12",
+     "kandang": "Valencia",
+     "tandang": "Espanyol",
+     "skor": "0-2"
     }
    ]
   }
