@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T19:05:53Z",
+ "updated": "2026-12-19T20:05:47Z",
  "sumber": "ESPN",
  "liga": [
   {
@@ -65,6 +65,13 @@
      "kandang": "Man City",
      "tandang": "Hull",
      "skor": "2-1"
+    },
+    {
+     "waktu": "2026-12-20T00:30:00+07:00",
+     "tgl": "20/12",
+     "kandang": "Liverpool",
+     "tandang": "Spurs",
+     "skor": "2-1"
     }
    ]
   },
@@ -84,6 +91,13 @@
      "kandang": "Valencia",
      "tandang": "Espanyol",
      "skor": "0-2"
+    },
+    {
+     "waktu": "2026-12-20T00:30:00+07:00",
+     "tgl": "20/12",
+     "kandang": "Osasuna",
+     "tandang": "Villarreal",
+     "skor": "1-3"
     }
    ]
   }
