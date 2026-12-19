@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T14:05:47Z",
+ "updated": "2026-12-19T15:05:52Z",
  "sumber": "ESPN",
  "liga": [
   {
@@ -18,6 +18,30 @@
      "kandang": "Lecce",
      "tandang": "Inter Milan",
      "skor": "1-5"
+    }
+   ]
+  },
+  {
+   "nama": "Liga Inggris",
+   "hasil": [
+    {
+     "waktu": "2026-12-19T19:30:00+07:00",
+     "tgl": "19/12",
+     "kandang": "Brentford",
+     "tandang": "Newcastle",
+     "skor": "1-4"
+    }
+   ]
+  },
+  {
+   "nama": "Liga Spanyol",
+   "hasil": [
+    {
+     "waktu": "2026-12-19T20:00:00+07:00",
+     "tgl": "19/12",
+     "kandang": "Sevilla",
+     "tandang": "Racing",
+     "skor": "4-0"
     }
    ]
   }
