@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T15:05:52Z",
+ "updated": "2026-12-19T16:05:48Z",
  "sumber": "ESPN",
  "liga": [
   {
@@ -18,6 +18,13 @@
      "kandang": "Lecce",
      "tandang": "Inter Milan",
      "skor": "1-5"
+    },
+    {
+     "waktu": "2026-12-19T21:00:00+07:00",
+     "tgl": "19/12",
+     "kandang": "Sassuolo",
+     "tandang": "Parma",
+     "skor": "4-1"
     }
    ]
   },
