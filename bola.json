@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T16:05:48Z",
+ "updated": "2026-12-19T17:05:54Z",
  "sumber": "ESPN",
  "liga": [
   {
@@ -37,6 +37,27 @@
      "kandang": "Brentford",
      "tandang": "Newcastle",
      "skor": "1-4"
+    },
+    {
+     "waktu": "2026-12-19T22:00:00+07:00",
+     "tgl": "19/12",
+     "kandang": "Bournemouth",
+     "tandang": "Coventry",
+     "skor": "1-1"
+    },
+    {
+     "waktu": "2026-12-19T22:00:00+07:00",
+     "tgl": "19/12",
+     "kandang": "Leeds",
+     "tandang": "Fulham",
+     "skor": "3-0"
+    },
+    {
+     "waktu": "2026-12-19T22:00:00+07:00",
+     "tgl": "19/12",
+     "kandang": "Man City",
+     "tandang": "Hull",
+     "skor": "2-1"
     }
    ]
   },
