@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T18:05:47Z",
+ "updated": "2026-12-19T19:05:53Z",
  "sumber": "ESPN",
  "liga": [
   {
@@ -25,6 +25,13 @@
      "kandang": "Sassuolo",
      "tandang": "Parma",
      "skor": "4-1"
+    },
+    {
+     "waktu": "2026-12-20T00:00:00+07:00",
+     "tgl": "20/12",
+     "kandang": "Milan",
+     "tandang": "Como",
+     "skor": "1-1"
     }
    ]
   },
