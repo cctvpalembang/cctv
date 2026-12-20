@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T17:05:53Z",
+ "updated": "2026-12-20T18:06:02Z",
  "sumber": "ESPN",
  "liga": [
   {
@@ -98,6 +98,13 @@
      "kandang": "Rayo",
      "tandang": "Málaga",
      "skor": "3-2"
+    },
+    {
+     "waktu": "2026-12-20T22:15:00+07:00",
+     "tgl": "20/12",
+     "kandang": "Celta Vigo",
+     "tandang": "Atlético",
+     "skor": "0-2"
     }
    ]
   }
