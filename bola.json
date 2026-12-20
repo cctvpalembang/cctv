@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T18:06:02Z",
+ "updated": "2026-12-20T18:45:45Z",
  "sumber": "ESPN",
  "liga": [
   {
@@ -72,6 +72,13 @@
      "kandang": "Sunderland",
      "tandang": "C Palace",
      "skor": "2-2"
+    },
+    {
+     "waktu": "2026-12-20T23:30:00+07:00",
+     "tgl": "20/12",
+     "kandang": "Arsenal",
+     "tandang": "Man Utd",
+     "skor": "3-2"
     }
    ]
   },
