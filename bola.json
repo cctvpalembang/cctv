@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T19:05:52Z",
+ "updated": "2026-12-20T20:05:47Z",
  "sumber": "ESPN",
  "liga": [
   {
@@ -119,6 +119,20 @@
      "kandang": "Celta Vigo",
      "tandang": "Atlético",
      "skor": "0-2"
+    },
+    {
+     "waktu": "2026-12-21T00:30:00+07:00",
+     "tgl": "21/12",
+     "kandang": "Alavés",
+     "tandang": "Elche",
+     "skor": "2-0"
+    },
+    {
+     "waktu": "2026-12-21T00:30:00+07:00",
+     "tgl": "21/12",
+     "kandang": "Getafe",
+     "tandang": "Levante",
+     "skor": "1-0"
     }
    ]
   }
