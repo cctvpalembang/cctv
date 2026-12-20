@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T18:45:45Z",
+ "updated": "2026-12-20T19:05:52Z",
  "sumber": "ESPN",
  "liga": [
   {
@@ -39,6 +39,13 @@
      "kandang": "Venezia",
      "tandang": "Monza",
      "skor": "1-2"
+    },
+    {
+     "waktu": "2026-12-21T00:00:00+07:00",
+     "tgl": "21/12",
+     "kandang": "Genoa",
+     "tandang": "Udinese",
+     "skor": "0-2"
     }
    ]
   },
