@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T14:05:47Z",
+ "updated": "2026-12-20T15:05:51Z",
  "sumber": "ESPN",
  "liga": [
   {
@@ -119,6 +119,13 @@
      "kandang": "Barcelona",
      "tandang": "Real Sociedad",
      "skor": "3-0"
+    },
+    {
+     "waktu": "2026-12-20T20:00:00+07:00",
+     "tgl": "20/12",
+     "kandang": "Rayo",
+     "tandang": "Málaga",
+     "skor": "3-2"
     }
    ]
   }
