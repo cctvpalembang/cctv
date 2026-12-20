@@ -1,31 +1,10 @@
 {
- "updated": "2026-12-20T16:05:48Z",
+ "updated": "2026-12-20T17:05:53Z",
  "sumber": "ESPN",
  "liga": [
   {
    "nama": "Liga Italia",
    "hasil": [
-    {
-     "waktu": "2026-12-19T00:30:00+07:00",
-     "tgl": "19/12",
-     "kandang": "Frosinone",
-     "tandang": "Lazio",
-     "skor": "2-6"
-    },
-    {
-     "waktu": "2026-12-19T02:45:00+07:00",
-     "tgl": "19/12",
-     "kandang": "Lecce",
-     "tandang": "Inter Milan",
-     "skor": "1-5"
-    },
-    {
-     "waktu": "2026-12-19T21:00:00+07:00",
-     "tgl": "19/12",
-     "kandang": "Sassuolo",
-     "tandang": "Parma",
-     "skor": "4-1"
-    },
     {
      "waktu": "2026-12-20T00:00:00+07:00",
      "tgl": "20/12",
@@ -67,34 +46,6 @@
    "nama": "Liga Inggris",
    "hasil": [
     {
-     "waktu": "2026-12-19T19:30:00+07:00",
-     "tgl": "19/12",
-     "kandang": "Brentford",
-     "tandang": "Newcastle",
-     "skor": "1-4"
-    },
-    {
-     "waktu": "2026-12-19T22:00:00+07:00",
-     "tgl": "19/12",
-     "kandang": "Bournemouth",
-     "tandang": "Coventry",
-     "skor": "1-1"
-    },
-    {
-     "waktu": "2026-12-19T22:00:00+07:00",
-     "tgl": "19/12",
-     "kandang": "Leeds",
-     "tandang": "Fulham",
-     "skor": "3-0"
-    },
-    {
-     "waktu": "2026-12-19T22:00:00+07:00",
-     "tgl": "19/12",
-     "kandang": "Man City",
-     "tandang": "Hull",
-     "skor": "2-1"
-    },
-    {
      "waktu": "2026-12-20T00:30:00+07:00",
      "tgl": "20/12",
      "kandang": "Liverpool",
@@ -127,20 +78,6 @@
   {
    "nama": "Liga Spanyol",
    "hasil": [
-    {
-     "waktu": "2026-12-19T20:00:00+07:00",
-     "tgl": "19/12",
-     "kandang": "Sevilla",
-     "tandang": "Racing",
-     "skor": "4-0"
-    },
-    {
-     "waktu": "2026-12-19T22:15:00+07:00",
-     "tgl": "19/12",
-     "kandang": "Valencia",
-     "tandang": "Espanyol",
-     "skor": "0-2"
-    },
     {
      "waktu": "2026-12-20T00:30:00+07:00",
      "tgl": "20/12",
