@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T15:05:51Z",
+ "updated": "2026-12-20T16:05:48Z",
  "sumber": "ESPN",
  "liga": [
   {
@@ -46,6 +46,20 @@
      "kandang": "Fiorentina",
      "tandang": "Bologna",
      "skor": "1-3"
+    },
+    {
+     "waktu": "2026-12-20T21:00:00+07:00",
+     "tgl": "20/12",
+     "kandang": "Torino",
+     "tandang": "Cagliari",
+     "skor": "1-0"
+    },
+    {
+     "waktu": "2026-12-20T21:00:00+07:00",
+     "tgl": "20/12",
+     "kandang": "Venezia",
+     "tandang": "Monza",
+     "skor": "1-2"
     }
    ]
   },
@@ -86,6 +100,27 @@
      "kandang": "Liverpool",
      "tandang": "Spurs",
      "skor": "2-1"
+    },
+    {
+     "waktu": "2026-12-20T21:00:00+07:00",
+     "tgl": "20/12",
+     "kandang": "Brighton",
+     "tandang": "Ipswich",
+     "skor": "4-0"
+    },
+    {
+     "waktu": "2026-12-20T21:00:00+07:00",
+     "tgl": "20/12",
+     "kandang": "Nottm Forest",
+     "tandang": "Everton",
+     "skor": "2-1"
+    },
+    {
+     "waktu": "2026-12-20T21:00:00+07:00",
+     "tgl": "20/12",
+     "kandang": "Sunderland",
+     "tandang": "C Palace",
+     "skor": "2-2"
     }
    ]
   },
