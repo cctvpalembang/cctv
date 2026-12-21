@@ -53,6 +53,12 @@ dialog{border:0;padding:0;background:#000;width:min(96vw,1280px);border-radius:1
 dialog::backdrop{background:rgba(2,17,24,.85)}
 #azan{position:fixed;z-index:60;background:#000;border-radius:10px;overflow:hidden;box-shadow:0 0 0 3px #18a36b}
 #azan[hidden]{display:none}
+#liga{position:fixed;z-index:55;background:#000;border-radius:10px;overflow:hidden;box-shadow:0 0 0 2px #3b82f6}
+#liga .lgp{position:absolute;inset:0}#liga .lgp iframe{width:100%;height:100%;border:0}
+#liga .lgh{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;gap:6px;padding:4px 6px;background:linear-gradient(#000c,#0000);font:700 13px Inter,sans-serif;color:#fff;z-index:2;pointer-events:none}
+#liga .lgh>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#liga .lgh button{pointer-events:auto;min-height:28px;font-size:13px;padding:0 8px}
+.tc.ligaSlot{display:grid;place-items:center;color:#8fb3c0;cursor:default;font:600 14px Inter,sans-serif}
 #azan .azp{position:absolute;inset:0}#azan .azp iframe{width:100%;height:100%;border:0}
 #azan .azh{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;gap:6px;padding:4px 6px;background:linear-gradient(#000c,#0000);font:700 13px Inter,sans-serif;color:#fff;z-index:2;pointer-events:none}
 #azan .azh button{pointer-events:auto;min-height:28px;font-size:13px;padding:0 8px}
@@ -257,6 +263,7 @@ footer a{color:inherit}
     <button id="tNext" aria-label="Kamera berikutnya">Berikutnya ›</button>
     <button id="tIntBtn" title="Lama tiap giliran — tekan untuk mengganti">⏱ 8 detik</button>
     <button id="tModeBtn" title="Jenis tampilan — tekan untuk mengganti">▦ Sorot</button>
+    <button id="ligaBtn" aria-pressed="false" title="Tampilan 6 kamera: kotak kiri atas memutar 5 video terbaru Serie A, Premier League, Bundesliga dan LaLiga bergiliran, lalu mengulang">⚽ Video liga</button>
     <label class="inl" for="tInt" style="color:#8fb3c0" hidden>Ganti tiap
       <select id="tInt"><option value="5">5 detik</option><option value="8" selected>8 detik</option><option value="15">15 detik</option><option value="30">30 detik</option><option value="60">1 menit</option><option value="90">1,5 menit</option><option value="120">2 menit</option><option value="180">3 menit</option><option value="300">5 menit</option></select></label>
     <label class="inl" for="tMode" style="color:#8fb3c0" hidden>Tampilan
@@ -645,20 +652,23 @@ function tVideo(i){
 let tMode='1',tWallIds=[],tSlot=0,tFresh=-1;const tWall=$('tWall');
 try{tMode=localStorage.getItem('cctvTMode')||'1';$('tMode').value=tMode}catch(e){}
 const HAL={'2':4,'6':6,'8':8,'10':10};// mode per halaman: jumlah kamera per halaman
+let ligaOn=false;try{ligaOn=localStorage.getItem('cctvLiga')==='1'}catch(e){}
+const hal=m=>m==='6'&&ligaOn?5:HAL[m];// video liga memakai kotak kiri atas di tampilan 6 kamera
 function tRenderWall(){
-  const n=tList.length,h=HAL[tMode];let ids;
+  const n=tList.length,h=hal(tMode);let ids;
   if(h){ids=tList.slice(tPos,tPos+h);if(ids.length<h&&n>h)ids=tList.slice(Math.max(0,n-h));tFresh=-1}
   else{if(!tWallIds.length){tWallIds=[...Array(Math.min(9,n)).keys()].map(k=>tList[(tPos+k)%n]);tSlot=0;tFresh=-1}ids=tWallIds}
   for(const [i,e] of pool)if(!ids.includes(i)){e.h&&e.h.destroy();e.v.remove();pool.delete(i)}
-  tWall.replaceChildren(...ids.map((i,k)=>{const d=document.createElement('div');d.className='tc'+(k===tFresh?' fresh':'');d.title='Sorot kamera ini';
+  const slot=[];if(tMode==='6'&&ligaOn){const d=document.createElement('div');d.className='tc ligaSlot';d.textContent='⚽ Video liga';slot.push(d)}
+  tWall.replaceChildren(...slot,...ids.map((i,k)=>{const d=document.createElement('div');d.className='tc'+(k===tFresh?' fresh':'');d.title='Sorot kamera ini';
     d.append(tVideo(i).v);const sp=document.createElement('span');sp.textContent=label(i);d.append(sp);
     d.onclick=()=>{tPos=tList.indexOf(i);setTMode('1')};return d}));
   for(const e of pool.values())pl(e.v);
   $('tPos').textContent=h?'Halaman '+(Math.floor(tPos/h)+1)+' / '+Math.ceil(n/h):n+' kamera · 1 berganti tiap giliran';
-  tKick();
+  tKick();lgSync();
 }
 function setTMode(m){tMode=m;$('tMode').value=m;try{localStorage.setItem('cctvTMode',m)}catch(e){}
-  tWallIds=[];if(HAL[m])tPos=Math.floor(tPos/HAL[m])*HAL[m];tour.dataset.mode=m;if(tOn)tRender()}
+  tWallIds=[];if(hal(m))tPos=Math.floor(tPos/hal(m))*hal(m);tour.dataset.mode=m;if(tOn)tRender()}
 function tRender(){
   if(!tList.length){$('tName').textContent='Tidak ada kamera online';return}
   tour.dataset.mode=tMode;tWall.replaceChildren();
@@ -681,7 +691,7 @@ function tKick(){
 }
 function tGo(d){if(!tList.length)return;const n=tList.length;
   if(tMode==='3'&&d===1&&n>9&&tWallIds.length){tPos=(tPos+1)%n;tWallIds[tSlot]=tList[(tPos+8)%n];tFresh=tSlot;tSlot=(tSlot+1)%9;tRenderWall();return}
-  const st=HAL[tMode]||1;if(st>1){const pg=Math.ceil(n/st);tPos=((Math.floor(tPos/st)+d)%pg+pg)%pg*st}else tPos=((tPos+d)%n+n)%n;tWallIds=[];tRender()}
+  const st=hal(tMode)||1;if(st>1){const pg=Math.ceil(n/st);tPos=((Math.floor(tPos/st)+d)%pg+pg)%pg*st}else tPos=((tPos+d)%n+n)%n;tWallIds=[];tRender()}
 function tClock(){$('tClk2').textContent=$('tClock').textContent=new Date().toLocaleString('id-ID',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit'})}
 let clk=null;
 function tourOpen(){
@@ -709,6 +719,51 @@ putar('tInt','tIntBtn','⏱');putar('tMode','tModeBtn','▦',o=>o.text.replace(/
 $('tFs').onclick=()=>{if(document.fullscreenElement||document.webkitFullscreenElement)fsOff();else fsOn()};
 ths.forEach(t=>{const go=()=>t.dataset.k&&tGo(+t.dataset.k);t.onclick=go;t.onkeydown=e=>{if(e.key==='Enter')go()}});
 tMain.onclick=()=>$('tPlay').click();
+// ===== VIDEO LIGA (mode tur, tampilan 6 kamera): kotak kiri atas memutar 5 video terbaru tiap channel YouTube, bergiliran lalu mengulang =====
+// Tidak ikut berganti saat halaman kamera berpindah. Saat azan diputar, video liga dijeda dan disembunyikan (azan menang).
+const LIGA=[['Serie A','UCBJeMCIeLQos7wacox4hmLQ'],['Premier League','UCG5qGWdu8nIRZqJ_GgDwQ-w'],['Bundesliga','UC6UL29enLNe4mqwTfAyeNuw'],['LaLiga','UCTv-XvfzLX3i4IGWAm4sbmA']];
+const LIGA_N=5;// jumlah video terbaru per channel
+const lg=document.createElement('div');lg.id='liga';
+lg.innerHTML='<div class="lgp"><div id="lgP"></div></div><div class="lgh"><span id="lgT">⚽ Video liga</span><span><button id="lgSnd" title="Nyalakan / matikan suara">🔇</button> <button id="lgNx" title="Video berikutnya">⏭</button></span></div>';
+document.body.append(lg);
+let lgPl=null,lgMulaiP=null,lgCh=0,lgK=0,lgIds=[],lgErr=0,lgMuat=null,lgUU=false,lgSuara=false;
+try{lgSuara=localStorage.getItem('cctvLigaSuara')==='1'}catch(e){}
+const lgBtnUpd=()=>{const b=$('ligaBtn');b.setAttribute('aria-pressed',ligaOn);b.textContent='⚽ Video liga: '+(ligaOn?'Nyala':'Mati')};lgBtnUpd();
+const lgSndUpd=()=>{$('lgSnd').textContent=lgSuara?'🔊':'🔇';if(lgPl&&lgPl.mute){if(lgSuara){lgPl.unMute();lgPl.setVolume(100)}else lgPl.mute()}};lgSndUpd();
+const ytSiap=()=>new Promise(ok=>{if(window.YT&&YT.Player)return ok();
+  if(!document.querySelector('script[src*="youtube.com/iframe_api"]')){const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.append(sc)}
+  const t=setInterval(()=>{if(window.YT&&YT.Player){clearInterval(t);ok()}},300)});
+const lgTeks=()=>{const d=lgPl&&lgPl.getVideoData&&lgPl.getVideoData(),j=d&&d.title?' · '+d.title:'';
+  $('lgT').textContent='⚽ '+LIGA[lgCh][0]+(lgIds.length?' '+(lgK+1)+'/'+lgIds.length:' · memuat…')+j};
+function lgMulai(){return lgMulaiP||(lgMulaiP=ytSiap().then(()=>{
+  lgPl=new YT.Player('lgP',{width:'100%',height:'100%',playerVars:{autoplay:1,controls:0,rel:0,playsinline:1,modestbranding:1,iv_load_policy:3,mute:1},
+    events:{onReady:()=>{lgSndUpd();lgChannel()},onStateChange:lgState,
+      onError:()=>{if(!lgIds.length)return lgGagal();lgErr++;lgLanjut()}}})}))}
+// Ambil daftar video channel lewat playlist "unggahan" YouTube (UULF = video biasa tanpa Shorts; cadangan UU = semua unggahan)
+function lgChannel(){lgIds=[];lgK=0;lgTeks();
+  lgPl.cuePlaylist({list:(lgUU?'UU':'UULF')+LIGA[lgCh][1].slice(2),listType:'playlist'});
+  clearTimeout(lgMuat);lgMuat=setTimeout(lgAmbil,8000)}
+function lgAmbil(){if(lgIds.length)return;const p=(lgPl.getPlaylist&&lgPl.getPlaylist())||[];
+  if(p.length){clearTimeout(lgMuat);lgIds=p.slice(0,LIGA_N);lgPutar()}else lgGagal()}
+function lgGagal(){clearTimeout(lgMuat);if(!lgUU){lgUU=true;return lgChannel()}lgErr++;lgChNext()}
+function lgState(e){if(e.data===5&&!lgIds.length)setTimeout(lgAmbil,300);
+  else if(e.data===0&&lgIds.length)lgLanjut();else if(e.data===1){lgErr=0;lgTeks()}}
+function lgPutar(){lgTeks();lgPl.loadVideoById(lgIds[lgK])}
+function lgLanjut(){if(lgErr>=LIGA.length*LIGA_N){lgErr=0;$('lgT').textContent='⚽ Video liga tidak bisa diputar, dicoba lagi 5 menit lagi';setTimeout(lgChNext,300000);return}
+  lgK++;if(lgK>=lgIds.length)lgChNext();else lgPutar()}
+function lgChNext(){lgCh=(lgCh+1)%LIGA.length;lgUU=false;lgChannel()}
+function lgSync(){if(typeof lg==='undefined')return;
+  const slot=document.querySelector('#tWall .ligaSlot'),az=$('azan');
+  const aktif=!!(ligaOn&&tOn&&tMode==='6'&&slot&&slot.offsetParent),tampil=aktif&&!(az&&!az.hidden);
+  if(aktif)lgMulai();
+  if(tampil){const r=slot.getBoundingClientRect();lg.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`}
+  else lg.style.cssText='visibility:hidden;left:-9999px;top:0;width:480px;height:270px';
+  if(lgPl&&lgPl.getPlayerState){const s=lgPl.getPlayerState();if(!tampil){if(s===1||s===3)lgPl.pauseVideo()}else if(s===2)lgPl.playVideo()}}
+setInterval(lgSync,500);addEventListener('resize',lgSync);
+$('lgSnd').onclick=()=>{lgSuara=!lgSuara;try{localStorage.setItem('cctvLigaSuara',lgSuara?'1':'0')}catch(e){}lgSndUpd()};
+$('lgNx').onclick=()=>{if(lgPl&&lgIds.length)lgLanjut()};
+$('ligaBtn').onclick=()=>{ligaOn=!ligaOn;try{localStorage.setItem('cctvLiga',ligaOn?'1':'0')}catch(e){}lgBtnUpd();
+  if(ligaOn&&tMode!=='6'){$('tMode').value='6';$('tMode').dispatchEvent(new Event('change'))}else setTMode(tMode)};
 document.addEventListener('keydown',e=>{if(!tOn)return;
   if(e.key==='ArrowRight')tGo(1);else if(e.key==='ArrowLeft')tGo(-1);
   else if(e.key===' '){e.preventDefault();$('tPlay').click()}else if(e.key==='Escape'&&!document.fullscreenElement)tourClose()});
