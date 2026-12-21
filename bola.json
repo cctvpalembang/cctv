@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T21:05:52Z",
+ "updated": "2026-12-21T22:05:59Z",
  "sumber": "ESPN",
  "liga": [
   {
@@ -18,6 +18,18 @@
      "kandang": "Atalanta",
      "tandang": "Napoli",
      "skor": "2-2"
+    }
+   ]
+  },
+  {
+   "nama": "Liga Inggris",
+   "hasil": [
+    {
+     "waktu": "2026-12-22T03:00:00+07:00",
+     "tgl": "22/12",
+     "kandang": "Chelsea",
+     "tandang": "Aston Villa",
+     "skor": "0-2"
     }
    ]
   },
@@ -44,6 +56,13 @@
      "kandang": "Deportivo",
      "tandang": "Real Madrid",
      "skor": "0-3"
+    },
+    {
+     "waktu": "2026-12-22T03:00:00+07:00",
+     "tgl": "22/12",
+     "kandang": "Athletic",
+     "tandang": "Betis",
+     "skor": "2-1"
     }
    ]
   }
