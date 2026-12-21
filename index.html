@@ -263,7 +263,7 @@ footer a{color:inherit}
     <button id="tNext" aria-label="Kamera berikutnya">Berikutnya ›</button>
     <button id="tIntBtn" title="Lama tiap giliran — tekan untuk mengganti">⏱ 8 detik</button>
     <button id="tModeBtn" title="Jenis tampilan — tekan untuk mengganti">▦ Sorot</button>
-    <button id="ligaBtn" aria-pressed="false" title="Tampilan 6 kamera: kotak kiri atas memutar 5 video terbaru Serie A, Premier League, Bundesliga dan LaLiga bergiliran, lalu mengulang">⚽ Video liga</button>
+    <button id="ligaBtn" aria-pressed="false" title="Tampilan 6 kamera: kotak kiri atas memutar 5 video terbaru Premier League, Bundesliga dan LaLiga bergiliran, lalu mengulang">⚽ Video liga</button>
     <label class="inl" for="tInt" style="color:#8fb3c0" hidden>Ganti tiap
       <select id="tInt"><option value="5">5 detik</option><option value="8" selected>8 detik</option><option value="15">15 detik</option><option value="30">30 detik</option><option value="60">1 menit</option><option value="90">1,5 menit</option><option value="120">2 menit</option><option value="180">3 menit</option><option value="300">5 menit</option></select></label>
     <label class="inl" for="tMode" style="color:#8fb3c0" hidden>Tampilan
@@ -721,15 +721,14 @@ ths.forEach(t=>{const go=()=>t.dataset.k&&tGo(+t.dataset.k);t.onclick=go;t.onkey
 tMain.onclick=()=>$('tPlay').click();
 // ===== VIDEO LIGA (mode tur, tampilan 6 kamera): kotak kiri atas memutar 5 video terbaru tiap channel YouTube, bergiliran lalu mengulang =====
 // Tidak ikut berganti saat halaman kamera berpindah. Saat azan diputar, video liga dijeda dan disembunyikan (azan menang).
-const LIGA=[['Serie A','UCBJeMCIeLQos7wacox4hmLQ'],['Premier League','UCG5qGWdu8nIRZqJ_GgDwQ-w'],['Bundesliga','UC6UL29enLNe4mqwTfAyeNuw'],['LaLiga','UCTv-XvfzLX3i4IGWAm4sbmA']];
+const LIGA=[['Premier League','UCG5qGWdu8nIRZqJ_GgDwQ-w'],['Bundesliga','UC6UL29enLNe4mqwTfAyeNuw'],['LaLiga','UCTv-XvfzLX3i4IGWAm4sbmA']];
 const LIGA_N=5;// jumlah video terbaru per channel
 const lg=document.createElement('div');lg.id='liga';
-lg.innerHTML='<div class="lgp"><div id="lgP"></div></div><div class="lgh"><span id="lgT">⚽ Video liga</span><span><button id="lgSnd" title="Nyalakan / matikan suara">🔇</button> <button id="lgNx" title="Video berikutnya">⏭</button></span></div>';
+lg.innerHTML='<div class="lgp"><div id="lgP"></div></div><div class="lgh"><span id="lgT">⚽ Video liga</span><span><button id="lgNx" title="Video berikutnya">⏭</button></span></div>';
 document.body.append(lg);
 let lgPl=null,lgMulaiP=null,lgCh=0,lgK=0,lgIds=[],lgErr=0,lgMuat=null,lgUU=false,lgSuara=false;
-try{lgSuara=localStorage.getItem('cctvLigaSuara')==='1'}catch(e){}
 const lgBtnUpd=()=>{const b=$('ligaBtn');b.setAttribute('aria-pressed',ligaOn);b.textContent='⚽ Video liga: '+(ligaOn?'Nyala':'Mati')};lgBtnUpd();
-const lgSndUpd=()=>{$('lgSnd').textContent=lgSuara?'🔊':'🔇';if(lgPl&&lgPl.mute){if(lgSuara){lgPl.unMute();lgPl.setVolume(100)}else lgPl.mute()}};lgSndUpd();
+const lgSndUpd=()=>{if(lgPl&&lgPl.mute){if(lgSuara){lgPl.unMute();lgPl.setVolume(100)}else lgPl.mute()}};
 const ytSiap=()=>new Promise(ok=>{if(window.YT&&YT.Player)return ok();
   if(!document.querySelector('script[src*="youtube.com/iframe_api"]')){const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.append(sc)}
   const t=setInterval(()=>{if(window.YT&&YT.Player){clearInterval(t);ok()}},300)});
@@ -760,7 +759,6 @@ function lgSync(){if(typeof lg==='undefined')return;
   else lg.style.cssText='visibility:hidden;left:-9999px;top:0;width:480px;height:270px';
   if(lgPl&&lgPl.getPlayerState){const s=lgPl.getPlayerState();if(!tampil){if(s===1||s===3)lgPl.pauseVideo()}else if(s===2)lgPl.playVideo()}}
 setInterval(lgSync,500);addEventListener('resize',lgSync);
-$('lgSnd').onclick=()=>{lgSuara=!lgSuara;try{localStorage.setItem('cctvLigaSuara',lgSuara?'1':'0')}catch(e){}lgSndUpd()};
 $('lgNx').onclick=()=>{if(lgPl&&lgIds.length)lgLanjut()};
 $('ligaBtn').onclick=()=>{ligaOn=!ligaOn;try{localStorage.setItem('cctvLiga',ligaOn?'1':'0')}catch(e){}lgBtnUpd();
   if(ligaOn&&tMode!=='6'){$('tMode').value='6';$('tMode').dispatchEvent(new Event('change'))}else setTMode(tMode)};
