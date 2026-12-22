@@ -1,26 +1,7 @@
 {
- "updated": "2026-12-22T16:05:48Z",
+ "updated": "2026-12-22T17:06:02Z",
  "sumber": "ESPN",
  "liga": [
-  {
-   "nama": "Liga Italia",
-   "hasil": [
-    {
-     "waktu": "2026-12-21T00:00:00+07:00",
-     "tgl": "21/12",
-     "kandang": "Genoa",
-     "tandang": "Udinese",
-     "skor": "0-2"
-    },
-    {
-     "waktu": "2026-12-21T02:45:00+07:00",
-     "tgl": "21/12",
-     "kandang": "Atalanta",
-     "tandang": "Napoli",
-     "skor": "2-2"
-    }
-   ]
-  },
   {
    "nama": "Liga Inggris",
    "hasil": [
@@ -36,27 +17,6 @@
   {
    "nama": "Liga Spanyol",
    "hasil": [
-    {
-     "waktu": "2026-12-21T00:30:00+07:00",
-     "tgl": "21/12",
-     "kandang": "Alavés",
-     "tandang": "Elche",
-     "skor": "2-0"
-    },
-    {
-     "waktu": "2026-12-21T00:30:00+07:00",
-     "tgl": "21/12",
-     "kandang": "Getafe",
-     "tandang": "Levante",
-     "skor": "1-0"
-    },
-    {
-     "waktu": "2026-12-21T03:00:00+07:00",
-     "tgl": "21/12",
-     "kandang": "Deportivo",
-     "tandang": "Real Madrid",
-     "skor": "0-3"
-    },
     {
      "waktu": "2026-12-22T03:00:00+07:00",
      "tgl": "22/12",
