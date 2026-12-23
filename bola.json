@@ -1,30 +1,5 @@
 {
- "updated": "2026-12-23T16:05:48Z",
+ "updated": "2026-12-23T17:05:52Z",
  "sumber": "ESPN",
- "liga": [
-  {
-   "nama": "Liga Inggris",
-   "hasil": [
-    {
-     "waktu": "2026-12-22T03:00:00+07:00",
-     "tgl": "22/12",
-     "kandang": "Chelsea",
-     "tandang": "Aston Villa",
-     "skor": "0-2"
-    }
-   ]
-  },
-  {
-   "nama": "Liga Spanyol",
-   "hasil": [
-    {
-     "waktu": "2026-12-22T03:00:00+07:00",
-     "tgl": "22/12",
-     "kandang": "Athletic",
-     "tandang": "Betis",
-     "skor": "2-1"
-    }
-   ]
-  }
- ]
+ "liga": []
 }
