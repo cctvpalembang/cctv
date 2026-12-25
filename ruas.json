@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T19:05:48Z",
+ "updated": "2026-12-25T21:05:53Z",
  "sumber": "Google",
  "ruas": [
   {
@@ -14,10 +14,10 @@
      "tunda_menit": 0,
      "macet_parah_km": 0.0,
      "macet_km": 0.0,
-     "padat_km": 0.6,
+     "padat_km": 0.0,
      "persen": {
-      "hijau": 99,
-      "oranye": 1,
+      "hijau": 100,
+      "oranye": 0,
       "merah": 0
      },
      "kategori": "Lancar"
@@ -25,15 +25,15 @@
     {
      "arah": "Betung → Palembang",
      "jarak_km": 55.6,
-     "waktu_menit": 102,
+     "waktu_menit": 101,
      "kecepatan": 33,
      "tunda_menit": 0,
-     "macet_parah_km": 0.4,
+     "macet_parah_km": 0.5,
      "macet_km": 0.0,
-     "padat_km": 1.2,
+     "padat_km": 0.0,
      "persen": {
-      "hijau": 97,
-      "oranye": 2,
+      "hijau": 99,
+      "oranye": 0,
       "merah": 1
      },
      "kategori": "Lancar"
@@ -47,9 +47,9 @@
     {
      "arah": "Betung → Sei Lilin → Peninggalan",
      "jarak_km": 77.6,
-     "waktu_menit": 129,
+     "waktu_menit": 130,
      "kecepatan": 36,
-     "tunda_menit": 3,
+     "tunda_menit": 4,
      "macet_parah_km": 0.0,
      "macet_km": 0.0,
      "padat_km": 0.0,
@@ -63,9 +63,9 @@
     {
      "arah": "Peninggalan → Sei Lilin → Betung",
      "jarak_km": 77.6,
-     "waktu_menit": 121,
-     "kecepatan": 38,
-     "tunda_menit": 1,
+     "waktu_menit": 120,
+     "kecepatan": 39,
+     "tunda_menit": 0,
      "macet_parah_km": 0.0,
      "macet_km": 0.0,
      "padat_km": 0.0,
@@ -85,8 +85,8 @@
     {
      "arah": "Peninggalan → Batas Prov. Jambi",
      "jarak_km": 89.0,
-     "waktu_menit": 134,
-     "kecepatan": 40,
+     "waktu_menit": 138,
+     "kecepatan": 39,
      "tunda_menit": 0,
      "macet_parah_km": 0.0,
      "macet_km": 0.0,
@@ -101,8 +101,8 @@
     {
      "arah": "Batas Prov. Jambi → Peninggalan",
      "jarak_km": 89.0,
-     "waktu_menit": 133,
-     "kecepatan": 40,
+     "waktu_menit": 130,
+     "kecepatan": 41,
      "tunda_menit": 0,
      "macet_parah_km": 0.0,
      "macet_km": 0.0,
@@ -120,6 +120,6 @@
  "titik": [],
  "kuota_google": {
   "bulan": "2026-12",
-  "pakai": 2406
+  "pakai": 2412
  }
 }
