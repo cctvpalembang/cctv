@@ -1,5 +1,18 @@
 {
- "updated": "2026-12-26T14:05:48Z",
+ "updated": "2026-12-26T15:05:50Z",
  "sumber": "ESPN",
- "liga": []
+ "liga": [
+  {
+   "nama": "Liga Inggris",
+   "hasil": [
+    {
+     "waktu": "2026-12-26T19:30:00+07:00",
+     "tgl": "26/12",
+     "kandang": "Aston Villa",
+     "tandang": "Leeds",
+     "skor": "2-0"
+    }
+   ]
+  }
+ ]
 }
