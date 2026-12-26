@@ -1,16 +1,7 @@
 {
- "updated": "2026-12-26T05:05:47Z",
+ "updated": "2026-12-26T06:05:47Z",
  "sumber": "NASA FIRMS (VIIRS S-NPP, VIIRS NOAA-20, VIIRS NOAA-21, MODIS)",
- "jumlah": 4,
+ "jumlah": 0,
  "tinggi": 0,
- "teratas": [
-  {
-   "daerah": "Musi Banyuasin",
-   "jumlah": 3
-  },
-  {
-   "daerah": "Muara Enim",
-   "jumlah": 1
-  }
- ]
+ "teratas": []
 }
