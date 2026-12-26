@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T19:05:46Z",
+ "updated": "2026-12-26T21:05:46Z",
  "sumber": "Google",
  "ruas": [
   {
@@ -9,15 +9,15 @@
     {
      "arah": "Palembang → Betung",
      "jarak_km": 55.6,
-     "waktu_menit": 102,
-     "kecepatan": 33,
+     "waktu_menit": 98,
+     "kecepatan": 34,
      "tunda_menit": 0,
      "macet_parah_km": 0.0,
      "macet_km": 0.0,
-     "padat_km": 0.3,
+     "padat_km": 0.4,
      "persen": {
-      "hijau": 100,
-      "oranye": 0,
+      "hijau": 99,
+      "oranye": 1,
       "merah": 0
      },
      "kategori": "Lancar"
@@ -25,7 +25,7 @@
     {
      "arah": "Betung → Palembang",
      "jarak_km": 55.6,
-     "waktu_menit": 97,
+     "waktu_menit": 98,
      "kecepatan": 34,
      "tunda_menit": 0,
      "macet_parah_km": 0.0,
@@ -47,12 +47,12 @@
     {
      "arah": "Betung → Sei Lilin → Peninggalan",
      "jarak_km": 77.6,
-     "waktu_menit": 126,
+     "waktu_menit": 125,
      "kecepatan": 37,
      "tunda_menit": 0,
-     "macet_parah_km": 0.0,
+     "macet_parah_km": 0.3,
      "macet_km": 0.0,
-     "padat_km": 0.3,
+     "padat_km": 0.0,
      "persen": {
       "hijau": 100,
       "oranye": 0,
@@ -63,15 +63,15 @@
     {
      "arah": "Peninggalan → Sei Lilin → Betung",
      "jarak_km": 77.6,
-     "waktu_menit": 118,
-     "kecepatan": 39,
+     "waktu_menit": 116,
+     "kecepatan": 40,
      "tunda_menit": 0,
-     "macet_parah_km": 0.0,
+     "macet_parah_km": 0.3,
      "macet_km": 0.0,
-     "padat_km": 1.0,
+     "padat_km": 0.3,
      "persen": {
       "hijau": 99,
-      "oranye": 1,
+      "oranye": 0,
       "merah": 0
      },
      "kategori": "Lancar"
@@ -85,8 +85,8 @@
     {
      "arah": "Peninggalan → Batas Prov. Jambi",
      "jarak_km": 89.0,
-     "waktu_menit": 132,
-     "kecepatan": 40,
+     "waktu_menit": 138,
+     "kecepatan": 39,
      "tunda_menit": 0,
      "macet_parah_km": 0.0,
      "macet_km": 0.0,
@@ -120,6 +120,6 @@
  "titik": [],
  "kuota_google": {
   "bulan": "2026-12",
-  "pakai": 2502
+  "pakai": 2508
  }
 }
