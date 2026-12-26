@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T16:05:48Z",
+ "updated": "2026-12-26T17:05:51Z",
  "sumber": "ESPN",
  "liga": [
   {
@@ -11,6 +11,34 @@
      "kandang": "Aston Villa",
      "tandang": "Leeds",
      "skor": "2-0"
+    },
+    {
+     "waktu": "2026-12-26T22:00:00+07:00",
+     "tgl": "26/12",
+     "kandang": "Everton",
+     "tandang": "Sunderland",
+     "skor": "0-2"
+    },
+    {
+     "waktu": "2026-12-26T22:00:00+07:00",
+     "tgl": "26/12",
+     "kandang": "Fulham",
+     "tandang": "Brighton",
+     "skor": "0-4"
+    },
+    {
+     "waktu": "2026-12-26T22:00:00+07:00",
+     "tgl": "26/12",
+     "kandang": "Ipswich",
+     "tandang": "Brentford",
+     "skor": "0-0"
+    },
+    {
+     "waktu": "2026-12-26T22:00:00+07:00",
+     "tgl": "26/12",
+     "kandang": "Spurs",
+     "tandang": "Bournemouth",
+     "skor": "1-0"
     }
    ]
   }
