@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T21:05:50Z",
+ "updated": "2026-12-26T22:05:48Z",
  "sumber": "ESPN",
  "liga": [
   {
@@ -46,6 +46,13 @@
      "kandang": "Hull",
      "tandang": "Liverpool",
      "skor": "1-1"
+    },
+    {
+     "waktu": "2026-12-27T03:00:00+07:00",
+     "tgl": "27/12",
+     "kandang": "Newcastle",
+     "tandang": "Man City",
+     "skor": "1-2"
     }
    ]
   }
