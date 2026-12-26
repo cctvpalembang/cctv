@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T21:05:46Z",
+ "updated": "2026-12-26T23:05:47Z",
  "sumber": "Google",
  "ruas": [
   {
@@ -9,15 +9,15 @@
     {
      "arah": "Palembang → Betung",
      "jarak_km": 55.6,
-     "waktu_menit": 98,
-     "kecepatan": 34,
+     "waktu_menit": 102,
+     "kecepatan": 33,
      "tunda_menit": 0,
      "macet_parah_km": 0.0,
      "macet_km": 0.0,
-     "padat_km": 0.4,
+     "padat_km": 0.0,
      "persen": {
-      "hijau": 99,
-      "oranye": 1,
+      "hijau": 100,
+      "oranye": 0,
       "merah": 0
      },
      "kategori": "Lancar"
@@ -25,15 +25,15 @@
     {
      "arah": "Betung → Palembang",
      "jarak_km": 55.6,
-     "waktu_menit": 98,
-     "kecepatan": 34,
+     "waktu_menit": 95,
+     "kecepatan": 35,
      "tunda_menit": 0,
      "macet_parah_km": 0.0,
      "macet_km": 0.0,
-     "padat_km": 0.4,
+     "padat_km": 0.0,
      "persen": {
-      "hijau": 99,
-      "oranye": 1,
+      "hijau": 100,
+      "oranye": 0,
       "merah": 0
      },
      "kategori": "Lancar"
@@ -47,12 +47,12 @@
     {
      "arah": "Betung → Sei Lilin → Peninggalan",
      "jarak_km": 77.6,
-     "waktu_menit": 125,
-     "kecepatan": 37,
-     "tunda_menit": 0,
-     "macet_parah_km": 0.3,
+     "waktu_menit": 129,
+     "kecepatan": 36,
+     "tunda_menit": 3,
+     "macet_parah_km": 0.0,
      "macet_km": 0.0,
-     "padat_km": 0.0,
+     "padat_km": 0.3,
      "persen": {
       "hijau": 100,
       "oranye": 0,
@@ -63,15 +63,15 @@
     {
      "arah": "Peninggalan → Sei Lilin → Betung",
      "jarak_km": 77.6,
-     "waktu_menit": 116,
+     "waktu_menit": 117,
      "kecepatan": 40,
      "tunda_menit": 0,
-     "macet_parah_km": 0.3,
+     "macet_parah_km": 0.0,
      "macet_km": 0.0,
-     "padat_km": 0.3,
+     "padat_km": 0.5,
      "persen": {
       "hijau": 99,
-      "oranye": 0,
+      "oranye": 1,
       "merah": 0
      },
      "kategori": "Lancar"
@@ -120,6 +120,6 @@
  "titik": [],
  "kuota_google": {
   "bulan": "2026-12",
-  "pakai": 2508
+  "pakai": 2514
  }
 }
