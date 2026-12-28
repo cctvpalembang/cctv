@@ -1,7 +1,12 @@
 {
- "updated": "2026-12-28T21:05:49Z",
+ "updated": "2026-12-28T22:05:45Z",
  "sumber": "NASA FIRMS (VIIRS S-NPP, VIIRS NOAA-20, VIIRS NOAA-21, MODIS)",
- "jumlah": 0,
+ "jumlah": 1,
  "tinggi": 0,
- "teratas": []
+ "teratas": [
+  {
+   "daerah": "Palembang",
+   "jumlah": 1
+  }
+ ]
 }
