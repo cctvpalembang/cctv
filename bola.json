@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T22:05:47Z",
+ "updated": "2026-12-29T23:05:54Z",
  "sumber": "ESPN",
  "liga": [
   {
@@ -18,6 +18,13 @@
      "kandang": "Spurs",
      "tandang": "Brighton",
      "skor": "1-1"
+    },
+    {
+     "waktu": "2026-12-30T03:15:00+07:00",
+     "tgl": "30/12",
+     "kandang": "Everton",
+     "tandang": "Man City",
+     "skor": "0-0"
     }
    ]
   }
