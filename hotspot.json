@@ -1,11 +1,19 @@
 {
- "updated": "2026-12-29T08:05:48Z",
+ "updated": "2026-12-29T09:06:03Z",
  "sumber": "NASA FIRMS (VIIRS S-NPP, VIIRS NOAA-20, VIIRS NOAA-21, MODIS)",
- "jumlah": 1,
+ "jumlah": 6,
  "tinggi": 0,
  "teratas": [
   {
    "daerah": "Palembang",
+   "jumlah": 1
+  },
+  {
+   "daerah": "Ogan Komering Ilir",
+   "jumlah": 1
+  },
+  {
+   "daerah": "Muara Enim",
    "jumlah": 1
   }
  ]
