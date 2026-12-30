@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T21:05:53Z",
+ "updated": "2026-12-30T22:05:49Z",
  "sumber": "ESPN",
  "liga": [
   {
@@ -25,6 +25,41 @@
      "kandang": "Everton",
      "tandang": "Man City",
      "skor": "0-0"
+    },
+    {
+     "waktu": "2026-12-31T02:30:00+07:00",
+     "tgl": "31/12",
+     "kandang": "Coventry",
+     "tandang": "Brentford",
+     "skor": "1-3"
+    },
+    {
+     "waktu": "2026-12-31T02:30:00+07:00",
+     "tgl": "31/12",
+     "kandang": "C Palace",
+     "tandang": "Bournemouth",
+     "skor": "0-2"
+    },
+    {
+     "waktu": "2026-12-31T02:30:00+07:00",
+     "tgl": "31/12",
+     "kandang": "Fulham",
+     "tandang": "Arsenal",
+     "skor": "1-2"
+    },
+    {
+     "waktu": "2026-12-31T02:30:00+07:00",
+     "tgl": "31/12",
+     "kandang": "Man Utd",
+     "tandang": "Sunderland",
+     "skor": "2-0"
+    },
+    {
+     "waktu": "2026-12-31T02:30:00+07:00",
+     "tgl": "31/12",
+     "kandang": "Newcastle",
+     "tandang": "Nottm Forest",
+     "skor": "2-2"
     }
    ]
   }
