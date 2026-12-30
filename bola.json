@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T22:05:49Z",
+ "updated": "2026-12-30T23:06:02Z",
  "sumber": "ESPN",
  "liga": [
   {
@@ -60,6 +60,20 @@
      "kandang": "Newcastle",
      "tandang": "Nottm Forest",
      "skor": "2-2"
+    },
+    {
+     "waktu": "2026-12-31T03:15:00+07:00",
+     "tgl": "31/12",
+     "kandang": "Aston Villa",
+     "tandang": "Liverpool",
+     "skor": "2-5"
+    },
+    {
+     "waktu": "2026-12-31T03:15:00+07:00",
+     "tgl": "31/12",
+     "kandang": "Ipswich",
+     "tandang": "Chelsea",
+     "skor": "0-4"
     }
    ]
   }
