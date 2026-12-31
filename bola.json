@@ -1,31 +1,10 @@
 {
- "updated": "2026-12-31T16:05:50Z",
+ "updated": "2026-12-31T17:06:22Z",
  "sumber": "ESPN",
  "liga": [
   {
    "nama": "Liga Inggris",
    "hasil": [
-    {
-     "waktu": "2026-12-30T02:30:00+07:00",
-     "tgl": "30/12",
-     "kandang": "Hull",
-     "tandang": "Leeds",
-     "skor": "0-5"
-    },
-    {
-     "waktu": "2026-12-30T02:30:00+07:00",
-     "tgl": "30/12",
-     "kandang": "Spurs",
-     "tandang": "Brighton",
-     "skor": "1-1"
-    },
-    {
-     "waktu": "2026-12-30T03:15:00+07:00",
-     "tgl": "30/12",
-     "kandang": "Everton",
-     "tandang": "Man City",
-     "skor": "0-0"
-    },
     {
      "waktu": "2026-12-31T02:30:00+07:00",
      "tgl": "31/12",
