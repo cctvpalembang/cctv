@@ -1,7 +1,19 @@
 {
- "updated": "2027-01-02T13:05:48Z",
+ "updated": "2027-01-02T14:05:43Z",
  "sumber": "ESPN",
  "liga": [
+  {
+   "nama": "Liga Italia",
+   "hasil": [
+    {
+     "waktu": "2027-01-02T18:30:00+07:00",
+     "tgl": "02/01",
+     "kandang": "Cagliari",
+     "tandang": "Genoa",
+     "skor": "2-1"
+    }
+   ]
+  },
   {
    "nama": "Liga Inggris",
    "hasil": [
