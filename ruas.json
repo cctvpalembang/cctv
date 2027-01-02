@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T17:05:43Z",
+ "updated": "2027-01-02T19:06:04Z",
  "sumber": "Google",
  "ruas": [
   {
@@ -9,8 +9,8 @@
     {
      "arah": "Palembang → Betung",
      "jarak_km": 55.6,
-     "waktu_menit": 103,
-     "kecepatan": 32,
+     "waktu_menit": 94,
+     "kecepatan": 36,
      "tunda_menit": 0,
      "macet_parah_km": 0.0,
      "macet_km": 0.0,
@@ -25,12 +25,12 @@
     {
      "arah": "Betung → Palembang",
      "jarak_km": 55.6,
-     "waktu_menit": 104,
-     "kecepatan": 32,
+     "waktu_menit": 91,
+     "kecepatan": 37,
      "tunda_menit": 0,
      "macet_parah_km": 0.0,
      "macet_km": 0.0,
-     "padat_km": 0.6,
+     "padat_km": 0.4,
      "persen": {
       "hijau": 99,
       "oranye": 1,
@@ -47,8 +47,8 @@
     {
      "arah": "Betung → Sei Lilin → Peninggalan",
      "jarak_km": 77.6,
-     "waktu_menit": 123,
-     "kecepatan": 38,
+     "waktu_menit": 118,
+     "kecepatan": 40,
      "tunda_menit": 0,
      "macet_parah_km": 0.0,
      "macet_km": 0.0,
@@ -63,15 +63,15 @@
     {
      "arah": "Peninggalan → Sei Lilin → Betung",
      "jarak_km": 77.6,
-     "waktu_menit": 128,
-     "kecepatan": 37,
-     "tunda_menit": 8,
+     "waktu_menit": 115,
+     "kecepatan": 40,
+     "tunda_menit": 0,
      "macet_parah_km": 0.0,
      "macet_km": 0.0,
-     "padat_km": 0.6,
+     "padat_km": 0.2,
      "persen": {
-      "hijau": 99,
-      "oranye": 1,
+      "hijau": 100,
+      "oranye": 0,
       "merah": 0
      },
      "kategori": "Lancar"
@@ -85,8 +85,8 @@
     {
      "arah": "Peninggalan → Batas Prov. Jambi",
      "jarak_km": 89.0,
-     "waktu_menit": 130,
-     "kecepatan": 41,
+     "waktu_menit": 129,
+     "kecepatan": 42,
      "tunda_menit": 0,
      "macet_parah_km": 0.0,
      "macet_km": 0.0,
@@ -101,8 +101,8 @@
     {
      "arah": "Batas Prov. Jambi → Peninggalan",
      "jarak_km": 89.0,
-     "waktu_menit": 131,
-     "kecepatan": 41,
+     "waktu_menit": 126,
+     "kecepatan": 42,
      "tunda_menit": 0,
      "macet_parah_km": 0.0,
      "macet_km": 0.0,
@@ -120,6 +120,6 @@
  "titik": [],
  "kuota_google": {
   "bulan": "2027-01",
-  "pakai": 174
+  "pakai": 180
  }
 }
