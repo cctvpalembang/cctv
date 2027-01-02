@@ -244,12 +244,12 @@ footer a{color:inherit}
   <div id="tick" class="tick" aria-label="Tanggal dan berita terkini"><div class="tleft"><div id="tkDate">–</div><span class="tsep">·</span><div id="tkWx" aria-live="off">Memuat cuaca…</div><span class="tsep" id="tkRuasSep" hidden>·</span><div id="tkRuas" hidden title="Kondisi ruas jalan nasional (Google)"></div><span class="sp"></span><div class="tsrc" id="tkSrc" hidden></div></div><div class="tvw"><div class="trk" id="tkTrk"><span>Memuat berita…</span></div></div></div>
 </div>
 <main>
-<section class="rg" id="rPlg"><h2 class="reg">Kota Palembang</h2><div class="grid" id="grid"></div></section>
+<section class="rg" id="rPlg"><h2 class="reg">Kota Palembang <small>dibuka di situs resmi (tab baru)</small></h2><div class="grid" id="grid"></div></section>
 <section class="rg" id="rTol"><h2 class="reg">Jalan Tol</h2><div class="grid" id="gridT"></div></section>
 <section class="rg" id="rOku"><h2 class="reg">Kabupaten OKU</h2><div class="grid" id="gridO"></div></section>
 <section class="rg" id="rBya"><h2 class="reg">Kabupaten Banyuasin <small>dibuka di situs resmi (tab baru)</small></h2><div class="bbar"><button id="mwBuka" title="Buka kamera Banyuasin sebagai jendela-jendela terpisah yang tersusun rapi di layar">🪟 Multi-window</button><button id="mwN" title="Jumlah jendela per layar">Per layar: 6</button><button id="mwTutup">✖ Tutup semua jendela</button><small id="mwKet">Lewati cek Cloudflare sekali di jendela pertama, lalu tekan Multi-window lagi. Khusus laptop/PC.</small><small id="mwUrut" style="flex-basis:100%"></small></div><div class="grid" id="gridB"></div></section>
 </main>
-<footer>Halaman tidak resmi, bukan situs Pemerintah Kota Palembang maupun Kabupaten Banyuasin. Video Palembang diputar langsung dari stream.palembang.go.id; kamera Banyuasin dibuka di cctv.banyuasinkab.go.id karena situs itu tidak mengizinkan diputar dari situs lain; ketersediaan tergantung server sumber. Hanya kamera yang terlihat di layar yang diputar, agar hemat kuota.</footer>
+<footer>Halaman tidak resmi, bukan situs Pemerintah Kota Palembang maupun Kabupaten Banyuasin. Kamera Palembang dibuka di cctv.palembang.go.id dan kamera Banyuasin di cctv.banyuasinkab.go.id, karena kedua situs itu tidak mengizinkan videonya diputar dari situs lain; ketersediaan tergantung server sumber. Hanya kamera yang terlihat di layar yang diputar, agar hemat kuota.</footer>
 
 <section id="tour" hidden aria-label="Mode tur kamera">
   <div class="tmain" id="tMain"><span class="tlive">LIVE</span>
@@ -293,11 +293,11 @@ footer a{color:inherit}
 {
 // ===== NAMA LOKASI: isi nama tiap kamera di sini (nomor: "nama") =====
 const LOKASI={
-  1:"", 2:"BKB", 3:"Simpang Polda", 4:"Simpang Macan Lindung", 5:"Simpang Angkatan 45 / Dunkin Donat", 6:"Simpang Cinde", 7:"", 8:"Simpang Charitas", 9:"Bundaran Air Mancur", 10:"",
+  1:"Jembatan Ampera – Arah Ilir 2", 2:"BKB", 3:"Simpang Polda", 4:"Simpang Macan Lindung", 5:"Simpang Angkatan 45 / Dunkin Donat", 6:"Simpang Cinde", 7:"", 8:"Simpang Charitas", 9:"Bundaran Air Mancur", 10:"",
   11:"", 12:"", 13:"KM 12", 14:"Puntikayu KM 7", 15:"", 16:"", 17:"", 18:"", 19:"", 20:"Plaza 7 Ulu",
-  21:"Samsat", 22:"", 23:"", 24:"Darma Agung - Burlian (KM 7)", 25:"Parkir BKB", 26:"Disdukcapil (Demang Lebar Daun)", 27:"", 28:"Kambang Iwak", 29:"", 30:"Arah Ampera",
+  21:"Samsat", 22:"Jembatan Ampera – Arah Ilir 1", 23:"", 24:"Darma Agung - Burlian (KM 7)", 25:"Parkir BKB", 26:"Disdukcapil (Demang Lebar Daun)", 27:"", 28:"Kambang Iwak", 29:"", 30:"SP IP",
   31:"", 32:"", 33:"", 34:"", 35:"", 36:"Pasar 16", 37:"Depan Satpol PP", 38:"Lampu Merah Kol. Atmo", 39:"Bank Sumsel Atmo", 40:"Taman Siswa 1",
-  41:"Taman Siswa 2", 42:"Simpang Boom Baru", 43:"", 44:"Simpang Kampus", 45:"Simpang Bandara", 46:"", 47:"Taman Siswa 3", 48:"Simpang Soekarno Hatta", 49:"", 50:"Simpang (belum diketahui)",
+  41:"Taman Siswa 2", 42:"Simpang Boom Baru", 43:"SP Parameswara", 44:"Simpang Kampus", 45:"Simpang Bandara", 46:"Kebun Sayur", 47:"Taman Siswa 3", 48:"Simpang Soekarno Hatta", 49:"Jl. Tembesu", 50:"JL Veteran 2",
   51:"Tol Palindra 01+600 A", 52:"Tol Palindra 01+600 B", 53:"Akses Tol Prabumulih (entrance)", 54:"Tol Bayung Lencir–Jambi: GT Bayung Lencir (entrance)", 55:"Terminal Alang-Alang Lebar",
   56:"Tol Palindra 02+600 A", 57:"Tol Palindra 02+600 B", 58:"Tol Palindra 03+600 A", 59:"Tol Palindra 03+600 B", 60:"Tol Bayung Lencir–Jambi: GT Muaro Sebapo (entrance)", 61:"Tol Bayung Lencir–Jambi 09+650 A", 62:"Tol Bayung Lencir–Jambi 09+650 B", 63:"Tol Bayung Lencir–Jambi 10+650 A", 64:"Tol Bayung Lencir–Jambi 10+650 B", 65:"Tol Bayung Lencir–Jambi 11+950 A", 66:"Tol Bayung Lencir–Jambi 11+950 B", 67:"Tol Bayung Lencir–Jambi 12+700 A", 68:"Tol Bayung Lencir–Jambi 12+700 B", 69:"Tol Bayung Lencir–Jambi 13+900 A", 70:"Tol Bayung Lencir–Jambi 13+900 B", 71:"Tol Bayung Lencir–Jambi 15+010 A", 72:"Tol Bayung Lencir–Jambi 16+095 A", 73:"Tol Bayung Lencir–Jambi 16+095 B", 74:"Tol Bayung Lencir–Jambi 16+950 A", 75:"Tol Bayung Lencir–Jambi 16+950 B", 76:"Tol Palindra: Gerbang Palembang", 77:"Tol Palindra 05+600 A", 78:"Tol Palindra 05+600 B", 79:"Tol Palindra: Gerbang Pemulutan", 80:"Tol Palindra: IC Pemulutan", 81:"Tol Palindra 10+000 A", 82:"Tol Palindra 10+000 B", 83:"Tol Palindra: IC KTM", 84:"Tol Palindra: GT KTM Rambutan", 85:"Tol Palindra 14+700 A", 86:"Tol Palindra 14+700 B", 87:"Tol Palindra 18+300 A", 88:"Tol Palindra 18+300 B", 89:"Tol Palindra: GT Indralaya", 90:"Tol Kayuagung–Palembang 000+150 (Akses Kramasan)", 91:"Tol Kayuagung–Palembang 000+640 (GT Kramasan)", 92:"Tol Kayuagung–Palembang KM 341", 93:"Tol Kayuagung–Palembang KM 344", 94:"Tol Kayuagung–Palembang KM 354", 95:"Tol Betung–Jambi: Junction Betung",
   96:"OKU: Ramayana", 97:"OKU: Kantor Pos", 98:"OKU: Air Paoh", 99:"OKU: Air Paoh 2", 100:"OKU: Unbara", 101:"OKU: Spasar", 102:"OKU: Simpang Kemiling", 103:"OKU: Pemda", 104:"OKU: Ogan 4", 105:"OKU: BPDSS", 106:"OKU: Simpang Sentosa", 107:"OKU: Sukaraya", 108:"OKU: Simpang Lantas", 109:"OKU: Simpang 3 Lantas", 110:"OKU: DPRD", 111:"OKU: Bakung", 112:"OKU: SMA 1", 113:"OKU: Tanjung Agung"
@@ -376,6 +376,46 @@ const TOL=[76, 51, 52, 56, 57, 58, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 8
 const OKU=[96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113];
 // ===== KAMERA DISEMBUNYIKAN: nomor kamera yang tidak ditampilkan sama sekali =====
 const SEMBUNYI=[31, 32, 34];
+// ===== KAMERA KOTA PALEMBANG (sumber baru cctv.palembang.go.id, sejak Jan 2027) =====
+// nomor kamera: kode kamera di situs resmi. Situs itu melarang video diputar dari situs lain,
+// jadi kamera Palembang dibuka di situs resmi (tab baru), seperti Banyuasin.
+// Kamera Palembang 1–50 yang tidak ada di daftar ini disembunyikan.
+const PLG={
+  1:"6b34c153e2e1cb806b7101e5",
+  2:"68f09d50b4545109d5349b12",
+  3:"68f599c557309f826693740c",
+  4:"68f59cab57309f8266937417",
+  5:"68f59d6857309f826693741a",
+  6:"68f9f32d57309f82669542ca",
+  8:"6925871c273b6e50c40e50e1",
+  9:"69258794273b6e50c40e515c",
+  13:"6926bf54273b6e50c40eeca6",
+  14:"6926c5d9273b6e50c40ef292",
+  20:"69281276273b6e50c4162201",
+  21:"6928176c273b6e50c41642e7",
+  22:"692817d2273b6e50c41644e6",
+  24:"69281931273b6e50c416536d",
+  25:"692819c6273b6e50c4165871",
+  26:"69294c69273b6e50c422a4fa",
+  28:"692fd281a611d6b78f1ad90a",
+  30:"692fd900a611d6b78f1aef5e",
+  36:"69bd143ccc7bccc4b2dfa011",
+  38:"69fed770f59e8fd90f67227e",
+  39:"6a8866f32840d934ee905309",
+  40:"6a8871102840d934ee905928",
+  41:"6a95f17c392f3ee3ef741052",
+  42:"6a95112a2840d934ee9802de",
+  43:"6a9602a9392f3ee3ef741a0d",
+  44:"6a958ffe392f3ee3ef73e88c",
+  45:"6a95f3ad392f3ee3ef741169",
+  46:"6a958e40392f3ee3ef73e6b1",
+  47:"6a95fc29392f3ee3ef741647",
+  48:"6a95f507392f3ee3ef741282",
+  49:"6a95fdba392f3ee3ef741702",
+  50:"6a95febc392f3ee3ef741775"
+};
+const PLG_URL='https://cctv.palembang.go.id/';
+const isPlg=i=>i>=1&&i<=50;
 // ===== URUTAN TAMPIL: susun nomor kamera sesuai urutan yang diinginkan =====
 const URUTAN=[
   1, 44, 3, 4, 5, 6, 7, 8, 9, 10,
@@ -390,11 +430,12 @@ const fsOn=()=>{const d=document.documentElement,f=d.requestFullscreen||d.webkit
 const fsOff=()=>{const f=document.exitFullscreen||document.webkitExitFullscreen;if(f&&(document.fullscreenElement||document.webkitFullscreenElement))try{const p=f.call(document);if(p&&p.catch)p.catch(()=>{})}catch(e){}};
 const UA=navigator.userAgent,TV=/Android TV|GoogleTV|AFT[A-Z]|BRAVIA|SmartTV|SMART-TV|Tizen|Web0S|webOS|HbbTV|CrKey|\bTV\b/i.test(UA);
 let LITE=TV;try{const l=localStorage.getItem('cctvLite');if(l!=null)LITE=l==='1'}catch(e){}
-const N=Math.max(50,...Object.keys(TAMBAHAN).map(Number)), url=i=>TAMBAHAN[i]||`https://stream.palembang.go.id/cam${i}/main_stream.m3u8`;
+const N=Math.max(50,...Object.keys(TAMBAHAN).map(Number)), url=i=>TAMBAHAN[i]||PLG_URL;
 const cams=Array.from({length:N},(_,k)=>({i:k+1,status:'cek',visible:false,hls:null}));
 const grid=document.getElementById('grid'), $=id=>document.getElementById(id);
 const ord=[...new Set(URUTAN.filter(i=>i>=1&&i<=N))];for(let i=1;i<=N;i++)if(!ord.includes(i))ord.push(i);
 for(const h of SEMBUNYI){const k=ord.indexOf(h);if(k>=0)ord.splice(k,1)}
+for(let i=1;i<=50;i++)if(!PLG[i]){const k=ord.indexOf(i);if(k>=0)ord.splice(k,1)}
 const urut=ord.map(i=>cams[i-1]);
 let filter='on',saved={};
 try{saved=JSON.parse(localStorage.getItem('cctvNama')||'{}');if(saved[24]==='Darma Agung (KM 17)')delete saved[24]}catch(e){}
@@ -403,7 +444,7 @@ const esc=t=>String(t).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 try{filter=localStorage.getItem('cctvFilter')||'on';$('max').value=localStorage.getItem('cctvMaks')||(LITE?'1':'9')}catch(e){}
 
 grid.innerHTML=urut.map(c=>`<article class="cam" id="c${c.i}" data-i="${c.i}">
-<div class="scr" tabindex="0" role="button" aria-label="Perbesar kamera ${c.i}"><video muted playsinline></video><div class="msg">Memeriksa…</div></div>
+${isPlg(c.i)?`<div class="scr"><a class="lk" href="${PLG_URL}" target="_blank" rel="noopener"><span>▶ Buka di situs resmi ↗</span></a><div class="msg" hidden></div></div>`:`<div class="scr" tabindex="0" role="button" aria-label="Perbesar kamera ${c.i}"><video muted playsinline></video><div class="msg">Memeriksa…</div></div>`}
 <div class="meta"><span class="nm"><small>Cam ${c.i}</small> <span class="loc">${esc(nama(c.i)||'Lokasi belum diberi nama')}</span></span><span class="r"><span class="dot">cek</span><button class="ed" aria-label="Ubah nama lokasi kamera ${c.i}" title="Ubah nama lokasi">✎</button></span></div></article>`).join('');
 for(const c of urut){c.el=$('c'+c.i);c.v=c.el.querySelector('video');c.m=c.el.querySelector('.msg');c.d=c.el.querySelector('.dot');c.l=c.el.querySelector('.loc');c.l.classList.toggle('ph',!nama(c.i))}
 for(const i of TOL){const e=$('c'+i);if(e)$('gridT').append(e)}
@@ -412,10 +453,11 @@ const label=i=>'Cam '+i+(nama(i)?' · '+nama(i):'');
 
 function setStatus(c,s,txt){
   c.status=s;c.el.classList.toggle('on',s==='on');c.el.classList.toggle('off',s==='off');
-  c.d.textContent=s==='on'?'online':s==='off'?'offline':'cek';
-  c.m.textContent=txt;c.m.hidden=false;
+  c.d.textContent=s==='on'?'online':s==='off'?'offline':s==='link'?'↗ situs resmi':'cek';
+  c.m.textContent=txt;c.m.hidden=s==='link';
 }
 async function probe(c){
+  if(isPlg(c.i)){setStatus(c,'link','');return}
   setStatus(c,'cek','Memeriksa…');
   try{
     const r=await fetch(url(c.i),{cache:'no-store'});
@@ -503,7 +545,7 @@ urut.forEach(c=>io.observe(c.el));
 // modal
 const dlg=$('dlg'),dV=$('dV');let dh=null,cur=0;
 function openCam(i){
-  const c=cams[i-1];if(c.status==='off')return;
+  const c=cams[i-1];if(c.status!=='on')return;
   cur=i;paused=true;schedule();
   if(dh)dh.destroy();$('dT').textContent=label(i);
   dh=attach(dV,url(i),()=>{$('dT').textContent='Kamera '+i+' – stream gagal dimuat'});
@@ -516,12 +558,12 @@ function openCam(i){
   const isi=()=>{const rows=[];let on=0,off=0;
     for(const c of [...urut].sort((a,b)=>a.i-b.i)){if(c.status==='on')on++;else if(c.status==='off')off++;
       if(mode!=='all'&&c.status!==mode)continue;
-      const st=c.status==='on'?'● online':c.status==='off'?'● offline':'… cek';
-      rows.push(`<tr tabindex="0" data-i="${c.i}"><td>${c.i}</td><td>${esc(nama(c.i)||'Lokasi belum diberi nama')}</td><td class="st ${c.status}">${st}</td></tr>`)}
+      const st=c.status==='on'?'● online':c.status==='off'?'● offline':c.status==='link'?'↗ situs resmi':'… cek';
+      rows.push(`<tr tabindex="0" data-i="${c.i}"><td>${c.i}</td><td>${esc(nama(c.i)||'Lokasi belum diberi nama')}</td><td class="st ${c.status==='link'?'lk':c.status}">${st}</td></tr>`)}
     if(mode==='all')try{for(const [i] of BANYUASIN_URUT)rows.push(`<tr tabindex="0" data-b="${i}"><td>B${i}</td><td>Banyuasin · ${esc(BANYUASIN[i]||'Cam '+i)}</td><td class="st lk">↗ situs resmi</td></tr>`)}catch(e){}
     $('lsT').innerHTML=rows.join('');$('lsSum').textContent=`· ${on} online · ${off} offline`;$('lsF').textContent='Tampil: '+MODE[mode]};
   const buka=tr=>{if(!tr)return;if(tr.dataset.b){try{window.open(bUrl(tr.dataset.b),'_blank','noopener')}catch(e){}return}
-    const i=+tr.dataset.i;if(cams[i-1].status==='off')return;ls.close();openCam(i)};
+    const i=+tr.dataset.i;if(cams[i-1].status==='link'){try{window.open(PLG_URL,'_blank','noopener')}catch(e){}return}if(cams[i-1].status!=='on')return;ls.close();openCam(i)};
   $('lsT').onclick=e=>buka(e.target.closest('tr'));
   $('lsT').onkeydown=e=>{if(e.key==='Enter')buka(e.target.closest('tr'))};
   $('lsBtn').onclick=()=>{isi();ls.showModal();const f=$('lsT').querySelector('tr');f&&f.focus()};
@@ -1046,7 +1088,7 @@ $('logout').onclick=()=>{try{localStorage.removeItem('cctvAuth');sessionStorage.
     window.open('https://wa.me/?text='+encodeURIComponent(teks),'_blank','noopener');
     toast(jenis+' sudah diunduh ('+nama+'). Di WhatsApp yang terbuka, pilih kontak lalu lampirkan file itu.')};
   const stamp=()=>{const d=new Date(Date.now()+7*3600000).toISOString();return d.slice(0,10).replace(/-/g,'')+'_'+d.slice(11,19).replace(/:/g,'')};
-  const kosong=()=>toast('Belum ada video kamera yang berjalan di layar. Tunggu video Palembang tampil (kamera Banyuasin dibuka di situs resmi, jadi tidak bisa ikut).');
+  const kosong=()=>toast('Belum ada video kamera yang berjalan di layar. Tunggu video kamera tol atau OKU tampil (kamera Palembang dan Banyuasin dibuka di situs resmi, jadi tidak bisa ikut).');
   const tercemar=()=>toast('Browser menolak mengambil gambar video ini (mode ringan / pemutar bawaan). Matikan Mode ringan di menu ⋯ Lainnya, lalu coba lagi.');
   let sibuk=false;
   const foto=async()=>{if(sibuk)return;const vs=ambil();if(!vs.length)return kosong();
