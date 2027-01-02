@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T19:06:10Z",
+ "updated": "2027-01-02T20:05:47Z",
  "sumber": "ESPN",
  "liga": [
   {
@@ -86,6 +86,13 @@
      "kandang": "Sunderland",
      "tandang": "Hull",
      "skor": "0-1"
+    },
+    {
+     "waktu": "2027-01-03T00:30:00+07:00",
+     "tgl": "03/01",
+     "kandang": "Bournemouth",
+     "tandang": "Aston Villa",
+     "skor": "1-1"
     }
    ]
   },
@@ -105,6 +112,13 @@
      "kandang": "Levante",
      "tandang": "Valencia",
      "skor": "0-0"
+    },
+    {
+     "waktu": "2027-01-03T00:30:00+07:00",
+     "tgl": "03/01",
+     "kandang": "Real Sociedad",
+     "tandang": "Osasuna",
+     "skor": "1-1"
     }
    ]
   }
