@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T17:05:47Z",
+ "updated": "2027-01-02T18:05:46Z",
  "sumber": "ESPN",
  "liga": [
   {
@@ -91,6 +91,13 @@
      "kandang": "Rayo",
      "tandang": "Atlético",
      "skor": "1-2"
+    },
+    {
+     "waktu": "2027-01-02T22:15:00+07:00",
+     "tgl": "02/01",
+     "kandang": "Levante",
+     "tandang": "Valencia",
+     "skor": "0-0"
     }
    ]
   }
