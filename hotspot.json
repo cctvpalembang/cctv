@@ -1,7 +1,7 @@
 {
- "updated": "2027-01-02T08:23:37Z",
+ "updated": "2027-01-02T09:05:45Z",
  "sumber": "NASA FIRMS (VIIRS S-NPP, VIIRS NOAA-20, VIIRS NOAA-21, MODIS)",
- "jumlah": 5,
+ "jumlah": 6,
  "tinggi": 0,
  "teratas": [
   {
@@ -13,7 +13,7 @@
    "jumlah": 1
   },
   {
-   "daerah": "Musi Banyuasin",
+   "daerah": "OKU Selatan",
    "jumlah": 1
   }
  ]
