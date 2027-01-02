@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T15:43:29Z",
+ "updated": "2027-01-02T16:05:45Z",
  "sumber": "ESPN",
  "liga": [
   {
@@ -10,6 +10,20 @@
      "tgl": "02/01",
      "kandang": "Cagliari",
      "tandang": "Genoa",
+     "skor": "2-1"
+    },
+    {
+     "waktu": "2027-01-02T21:00:00+07:00",
+     "tgl": "02/01",
+     "kandang": "Fiorentina",
+     "tandang": "Lazio",
+     "skor": "5-2"
+    },
+    {
+     "waktu": "2027-01-02T21:00:00+07:00",
+     "tgl": "02/01",
+     "kandang": "Torino",
+     "tandang": "Venezia",
      "skor": "2-1"
     }
    ]
