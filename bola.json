@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T14:05:43Z",
+ "updated": "2027-01-02T15:05:48Z",
  "sumber": "ESPN",
  "liga": [
   {
@@ -23,6 +23,25 @@
      "kandang": "Leeds",
      "tandang": "Everton",
      "skor": "3-1"
+    },
+    {
+     "waktu": "2027-01-02T19:30:00+07:00",
+     "tgl": "02/01",
+     "kandang": "Brighton",
+     "tandang": "Man Utd",
+     "skor": "4-2"
+    }
+   ]
+  },
+  {
+   "nama": "Liga Spanyol",
+   "hasil": [
+    {
+     "waktu": "2027-01-02T20:00:00+07:00",
+     "tgl": "02/01",
+     "kandang": "Rayo",
+     "tandang": "Atlético",
+     "skor": "1-2"
     }
    ]
   }
